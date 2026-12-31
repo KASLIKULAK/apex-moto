@@ -1,8 +1,10 @@
 window.MOTO_DATA = {
   START_CREDITS: 30000,
   TRACKS: {
-    asphalt: { name: 'Asfalt GP', surface: 'asphalt' },
-    dirt: { name: 'Arazi Motokros', surface: 'dirt' },
+    asphalt:   { name: 'Asfalt GP',           surface: 'asphalt',  p2p: false, allowStunts: false },
+    dirt:      { name: 'Arazi Motokros (MX)', surface: 'dirt',     p2p: false, allowStunts: true  },
+    dh_forest: { name: 'Orman Downhill MTB',  surface: 'downhill', p2p: true,  allowStunts: false },
+    dh_canyon: { name: 'Kanyon Downhill MTB', surface: 'downhill', p2p: true,  allowStunts: false },
   },
   REWARDS: {
     pos: [12000, 8000, 6000, 4000, 3000, 2000],
@@ -742,13 +744,13 @@ window.MOTO_DATA = {
       ],
     },
     suspension: {
-      name: 'Süspansiyon',
-      desc: 'Yol tutuş ve yüksek hız dengesini geliştirir.',
+      name: 'Süspansiyon (Çatal & Amortisör)',
+      desc: 'Darbe emişi, kök/kaya tutuşu ve çalışma mesafesini artırır.',
       levels: [
-        { label: 'Stok',  cost: 0,     handling: 0,    damp: 0 },
-        { label: 'Sokak', cost: 4000,  handling: 0.05, damp: 0.06 },
-        { label: 'Spor',  cost: 9000,  handling: 0.10, damp: 0.12 },
-        { label: 'Yarış', cost: 18000, handling: 0.16, damp: 0.18 },
+        { label: 'Stok',  cost: 0,     handling: 0,    damp: 0,    travel: 0.00, rough: 0.00 },
+        { label: 'Sokak', cost: 4000,  handling: 0.05, damp: 0.06, travel: 0.15, rough: 0.22 },
+        { label: 'Spor',  cost: 9000,  handling: 0.10, damp: 0.12, travel: 0.30, rough: 0.46 },
+        { label: 'Yarış', cost: 18000, handling: 0.16, damp: 0.18, travel: 0.46, rough: 0.72 },
       ],
     },
     weight: {
