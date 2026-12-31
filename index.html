@@ -2960,9 +2960,9 @@ function makeRampTexture() {
   ctx.fillStyle = '#f2f5f9';
   ctx.fillRect(0, 0, 14, 512);
   ctx.fillRect(242, 0, 14, 512);
-  // Bright lip bar at takeoff edge (v = 1)
+  // Bright lip bar at takeoff edge (canvas top y=0 maps to UV v=1 with flipY=true)
   ctx.fillStyle = '#ffd166';
-  ctx.fillRect(0, 480, 256, 32);
+  ctx.fillRect(0, 0, 256, 32);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
@@ -3331,12 +3331,17 @@ function buildTrack(trackId) {
     }
   } else {
     // Asfalt GP: 4 discrete big-air stunt kicker ramps on straightaways
-    const asphaltTargets = [85, 430, 815, 1180];
-    const lenS = 14;
+    // Ramp 1 sits directly on the dead-straight grandstand stretch ahead of the grid
+    const lenS = 18;
+    const ramp1 = { startIdx: 26, len: lenS, latCenter: 0, halfWidth: 5.6, height: 3.9 };
+    trackRamps.push(ramp1);
+    trackGroup.add(buildRampMesh(ramp1.startIdx, ramp1.len, ramp1.latCenter, ramp1.halfWidth, ramp1.height, rampMat, rampSideMat));
+
+    const asphaltTargets = [440, 725, 990];
     for (const target of asphaltTargets) {
       let bestStart = target;
       let bestCurv = Infinity;
-      for (let shift = -55; shift <= 55; shift += 3) {
+      for (let shift = -45; shift <= 45; shift += 3) {
         const st = (target + shift + SAMPLES_N) % SAMPLES_N;
         if (st < 48 || st > SAMPLES_N - 70) continue;
         let curvSum = 0;
@@ -3348,7 +3353,7 @@ function buildTrack(trackId) {
           bestStart = st;
         }
       }
-      const ramp = { startIdx: bestStart, len: lenS, latCenter: 0, halfWidth: 4.6, height: 3.8 };
+      const ramp = { startIdx: bestStart, len: lenS, latCenter: 0, halfWidth: 5.6, height: 3.9 };
       trackRamps.push(ramp);
       trackGroup.add(buildRampMesh(ramp.startIdx, ramp.len, ramp.latCenter, ramp.halfWidth, ramp.height, rampMat, rampSideMat));
     }
@@ -6084,10 +6089,42 @@ function updateAIRacer(r, dt) {
 
   const s = samples[newIdx];
   r.x = s.p.x + s.n.x * r.laneOffset;
-  r.y = s.p.y || 0;
   r.z = s.p.z + s.n.z * r.laneOffset;
   r.yaw = lerpAngle(r.yaw, s.yaw, clamp(dt * 8, 0, 1));
-  r.pitch = lerp(r.pitch || 0, Math.atan(s.slope || 0), clamp(dt * 10, 0, 1));
+
+  // AI vertical ramp riding & jump physics
+  const gInfo = getGroundInfo(newIdx, r.laneOffset);
+  const gVy = gInfo.slope * r.speed;
+  r.vy = r.vy || 0;
+  r.airborne = Boolean(r.airborne);
+  r.wasOnLip = Boolean(r.wasOnLip);
+  if (!r.airborne) {
+    const lipTakeoff = !gInfo.isRampLip && r.wasOnLip && r.speed > 10;
+    const slopeTakeoff = (r.prevGVy || 0) > 2.0 && gVy < (r.prevGVy || 0) - GRAV * dt;
+    if (lipTakeoff || slopeTakeoff) {
+      r.airborne = true;
+      r.vy = clamp(Math.max(r.prevGVy || 0, gVy) * 1.15 + 2.5, 3, 16);
+      r.wasOnLip = false;
+    } else {
+      r.y = gInfo.y;
+      r.vy = gVy;
+      r.wasOnLip = gInfo.isRampLip;
+    }
+    r.prevGVy = gVy;
+  } else {
+    r.vy -= GRAV * dt;
+    r.y += r.vy * dt;
+    if (r.y <= gInfo.y) {
+      r.y = gInfo.y;
+      r.airborne = false;
+      r.vy = 0;
+      r.prevGVy = gVy;
+    }
+  }
+  const targetAiPitch = r.airborne
+    ? clamp(Math.atan2(r.vy, Math.max(r.speed, 1)), -0.5, 0.5)
+    : Math.atan(gInfo.slope);
+  r.pitch = lerp(r.pitch || 0, targetAiPitch, clamp(dt * 10, 0, 1));
 
   const targetLean = clamp(s.curv * clamp(r.speed / 30, 0, 1) * 1.15, -0.72, 0.72);
   r.lean = lerp(r.lean, targetLean, clamp(dt * 6, 0, 1));
