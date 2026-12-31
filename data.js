@@ -6,6 +6,17 @@ window.MOTO_DATA = {
     dh_forest: { name: 'Orman Downhill MTB',  surface: 'downhill', p2p: true,  allowStunts: false },
     dh_canyon: { name: 'Kanyon Downhill MTB', surface: 'downhill', p2p: true,  allowStunts: false },
   },
+  WEATHERS: {
+    day:    { name: 'Gündüz',     short: 'GÜNDÜZ',     gripMul: 1.00, lights: false, rain: false },
+    sunset: { name: 'Gün Batımı', short: 'GÜN BATIMI', gripMul: 1.00, lights: false, rain: false },
+    night:  { name: 'Gece',       short: 'GECE',       gripMul: 0.98, lights: true,  rain: false },
+    rain:   { name: 'Yağmurlu',   short: 'YAĞMUR',     gripMul: 0.88, lights: true,  rain: true  },
+  },
+  MODES: {
+    race:      { name: 'Şampiyona Yarışı', short: 'YARIŞ' },
+    timetrial: { name: 'Zamana Karşı (Hayalet)', short: 'ZAMANA KARŞI' },
+    freeride:  { name: 'Serbest Sürüş', short: 'SERBEST' },
+  },
   REWARDS: {
     pos: [12000, 8000, 6000, 4000, 3000, 2000],
     lapMul: { 1: 0.4, 3: 1, 5: 1.7 },

@@ -125,7 +125,7 @@ const newTree = ghJson(`repos/${OWNER}/${REPO}/git/trees`, 'POST', {
   tree: treeItems,
 });
 const newCommit = ghJson(`repos/${OWNER}/${REPO}/git/commits`, 'POST', {
-  message: 'Deploy APEX MOTO: 40 bikes, dirt motocross track, P2P multiplayer',
+  message: 'Deploy APEX MOTO v2: High-realism Blender models, weather/night/rain, ghost bike, slipstream, dyno & photo mode',
   tree: newTree.sha,
   parents: [headSha],
 });

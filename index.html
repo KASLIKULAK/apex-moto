@@ -155,10 +155,13 @@
   }
 
   .menu-left {
-    width: min(560px, 100%);
+    width: min(565px, 100%);
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 10px;
+    max-height: calc(100vh - 148px);
+    overflow-y: auto;
+    padding-right: 4px;
   }
 
   .section-label {
@@ -1724,6 +1727,166 @@
     color: #9fb0c6;
     letter-spacing: 0.04em;
   }
+
+  /* Weather, Game Modes, Personal Record, Slipstream, Sector Delta, Dyno & Photo Mode */
+  .weather-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .weather-grid .chip-btn,
+  .mode-choices .chip-btn {
+    font-size: 11px;
+    padding: 6px 6px;
+    text-align: center;
+  }
+  .mode-choices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .track-record-line {
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #2ee59d;
+    letter-spacing: 0.04em;
+  }
+  .dyno-box {
+    background: rgba(10, 14, 22, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  .dyno-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #cbd5e1;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  #dynoCanvas {
+    width: 100%;
+    height: 122px;
+    display: block;
+    border-radius: 6px;
+    background: rgba(5, 8, 14, 0.65);
+  }
+  #draftHud {
+    position: fixed;
+    top: 82px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 23;
+    pointer-events: none;
+    display: none;
+    padding: 5px 15px;
+    border-radius: 999px;
+    background: rgba(8, 18, 30, 0.82);
+    border: 1px solid rgba(0, 229, 255, 0.62);
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.35);
+    color: #70efff;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    backdrop-filter: blur(6px);
+  }
+  #sectorPopup {
+    position: fixed;
+    top: 118px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 24;
+    pointer-events: none;
+    display: none;
+    padding: 5px 16px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    background: rgba(10, 14, 22, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(6px);
+  }
+  #sectorPopup.fast {
+    color: #2ee59d;
+    border-color: #2ee59d;
+    box-shadow: 0 0 16px rgba(46, 229, 157, 0.32);
+  }
+  #sectorPopup.slow {
+    color: #ff6b6b;
+    border-color: #ff5c5c;
+  }
+  #freerideBar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 22;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(10, 14, 22, 0.82);
+    border: 1px solid rgba(255, 153, 0, 0.45);
+    font-size: 12px;
+    font-weight: 800;
+    color: #ffd166;
+    backdrop-filter: blur(8px);
+  }
+  #freerideBar button {
+    pointer-events: auto;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  #photoHud {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 35;
+    display: none;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(8, 12, 20, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+    font-size: 12px;
+    color: #e5edf7;
+    backdrop-filter: blur(10px);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  #photoHud button {
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-weight: 800;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  #photoHud button.shot {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-color: transparent;
+  }
 </style>
 </head>
 <body>
@@ -1764,6 +1927,7 @@
             <button class="chip-btn" data-track="dh_forest">Orman Downhill MTB</button>
             <button class="chip-btn" data-track="dh_canyon">Kanyon Downhill MTB</button>
           </div>
+          <div id="trackRecordInfo" class="track-record-line"></div>
           <div id="trackHint" class="track-hint"></div>
         </div>
         <div id="menuLapBox" class="glass-box lap-box">
@@ -1774,6 +1938,26 @@
             <button class="chip-btn" data-laps="5">5 Tur</button>
           </div>
           <div class="p2p-note">Zirve → Vadi (Tek İniş)</div>
+        </div>
+      </div>
+
+      <div class="panel-row">
+        <div class="glass-box" style="flex:1.15;min-width:230px;">
+          <div class="section-label">Sürüş Modu</div>
+          <div id="modeChoices" class="mode-choices">
+            <button class="chip-btn selected" data-mode="race">Yarış</button>
+            <button class="chip-btn" data-mode="timetrial">Zamana Karşı</button>
+            <button class="chip-btn" data-mode="freeride">Serbest Sürüş</button>
+          </div>
+        </div>
+        <div class="glass-box" style="flex:1.35;min-width:250px;">
+          <div class="section-label">Hava &amp; Zaman</div>
+          <div id="weatherChoices" class="weather-grid">
+            <button class="chip-btn selected" data-weather="day">Gündüz</button>
+            <button class="chip-btn" data-weather="sunset">Gün Batımı</button>
+            <button class="chip-btn" data-weather="night">Gece</button>
+            <button class="chip-btn" data-weather="rain">Yağmur</button>
+          </div>
         </div>
       </div>
 
@@ -1798,7 +1982,9 @@
       <span class="ctrl-item"><kbd>Q</kbd>+<kbd>S</kbd> Stoppie / Endo</span>
       <span class="ctrl-item"><kbd>W</kbd>+<kbd>S</kbd> Lastik Yakma</span>
       <span class="ctrl-item"><kbd>Shift</kbd> Nitro</span>
-      <span class="ctrl-item"><kbd>C</kbd> Kamera</span>
+      <span class="ctrl-item"><kbd>C</kbd> Kamera (4 Açı)</span>
+      <span class="ctrl-item"><kbd>N</kbd> Hava/Gece</span>
+      <span class="ctrl-item"><kbd>P</kbd> Foto Modu</span>
       <span class="ctrl-item"><kbd>B</kbd> Blur</span>
       <span class="ctrl-item"><kbd>R</kbd> Pist'e Dön</span>
       <span class="ctrl-item"><kbd>Esc</kbd> Duraklat</span>
@@ -1882,10 +2068,17 @@
             <button class="chip-btn" data-track="dh_canyon">Kanyon Downhill MTB</button>
           </div>
           <div class="section-label">Tur Sayısı</div>
-          <div id="mpLapChoices" class="lap-choices" style="margin-bottom:12px;">
+          <div id="mpLapChoices" class="lap-choices" style="margin-bottom:10px;">
             <button class="chip-btn" data-laps="1">1 Tur</button>
             <button class="chip-btn selected" data-laps="3">3 Tur</button>
             <button class="chip-btn" data-laps="5">5 Tur</button>
+          </div>
+          <div class="section-label">Hava &amp; Zaman</div>
+          <div id="mpWeatherChoices" class="weather-grid" style="margin-bottom:12px;">
+            <button class="chip-btn selected" data-weather="day">Gündüz</button>
+            <button class="chip-btn" data-weather="sunset">Gün Batımı</button>
+            <button class="chip-btn" data-weather="night">Gece</button>
+            <button class="chip-btn" data-weather="rain">Yağmur</button>
           </div>
           <button id="btnMpStart" class="btn-primary italic-bold" style="width:100%;padding:12px;font-size:18px;"><span>YARIŞI BAŞLAT</span></button>
         </div>
@@ -1919,6 +2112,13 @@
     <div class="sp-scroll">
       <div id="tabPerf" class="garage-pane active"></div>
       <div id="tabTune" class="garage-pane">
+        <div class="dyno-box">
+          <div class="dyno-head">
+            <span>Dinamometre (BG &amp; Tork Eğrisi)</span>
+            <span id="dynoPeakTxt" style="color:#ffd166;">-- BG · -- km/s</span>
+          </div>
+          <canvas id="dynoCanvas" width="480" height="140"></canvas>
+        </div>
         <div class="tune-group">
           <div class="tune-head"><span>Vites Oranı</span><span id="tuneGearVal" class="tune-val">0.0</span></div>
           <input id="tuneGear" class="tune-slider" type="range" min="-1" max="1" step="0.1" value="0" />
@@ -1996,6 +2196,7 @@
     </div>
     <div class="hud-badges">
       <div id="hudPiBadge" class="pi-badge"></div>
+      <div id="hudWeatherBadge" class="mini-badge">HAVA: GÜNDÜZ</div>
       <div id="hudCamBadge" class="mini-badge">KAM: TAKİP</div>
       <div id="hudBlurBadge" class="mini-badge">BLUR: AÇIK</div>
       <div id="hudSoundBadge" class="mini-badge">SES: AÇIK</div>
@@ -2051,6 +2252,17 @@
   <div id="gsSub" class="gs-sub">+NİTRO DOLUYOR · S ile dengele</div>
 </div>
 <div id="airControlsHint"><kbd>S</kbd> Ters Takla · <kbd>Q</kbd> Ön Takla · <kbd>A/D</kbd> 360/Whip · <kbd>Space</kbd> Superman · <kbd>E</kbd> Eller Serbest</div>
+<div id="draftHud" class="italic-bold">HAVA KORİDORU ⚡</div>
+<div id="sectorPopup" class="italic-bold"></div>
+<div id="freerideBar">
+  <span id="freerideInfo">SERBEST SÜRÜŞ · <kbd>N</kbd> Hava · <kbd>P</kbd> Foto</span>
+  <button id="btnFinishFreeride" type="button">BİTİR &amp; ÖDÜLÜ AL (F)</button>
+</div>
+<div id="photoHud">
+  <span><strong>FOTOĞRAF MODU</strong> · Sürükle: Açı · Tekerlek: Zoom · <kbd>A/D/W/S</kbd> Kamera</span>
+  <button id="btnPhotoShot" class="shot" type="button">PNG İNDİR</button>
+  <button id="btnPhotoExit" type="button">DEVAM ET (P)</button>
+</div>
 
 <!-- PAUSE MENU -->
 <div id="pauseScreen" class="screen modal-bg hidden">
@@ -2059,6 +2271,7 @@
     <div class="modal-sub">Yarış beklemede</div>
     <div class="modal-actions">
       <button id="btnResume" class="btn-primary italic-bold"><span>DEVAM ET</span></button>
+      <button id="btnPhotoPause" class="btn-secondary italic-bold"><span>FOTOĞRAF MODU (P)</span></button>
       <button id="btnRestartPause" class="btn-secondary italic-bold"><span>YENİDEN BAŞLAT</span></button>
       <button id="btnMenuPause" class="btn-secondary italic-bold"><span>ANA MENÜ</span></button>
     </div>
@@ -2135,6 +2348,19 @@ async function loadBikeModels() {
    1. CONFIG & DATA
    ========================================================= */
 const { BIKES, PARTS, CLASSES, PALETTE, START_CREDITS, REWARDS, TRACKS } = window.MOTO_DATA;
+const WEATHERS = window.MOTO_DATA.WEATHERS || {
+  day:    { name: 'Gündüz',     short: 'GÜNDÜZ',     gripMul: 1.00, lights: false, rain: false },
+  sunset: { name: 'Gün Batımı', short: 'GÜN BATIMI', gripMul: 1.00, lights: false, rain: false },
+  night:  { name: 'Gece',       short: 'GECE',       gripMul: 0.98, lights: true,  rain: false },
+  rain:   { name: 'Yağmurlu',   short: 'YAĞMUR',     gripMul: 0.88, lights: true,  rain: true  },
+};
+const MODES = window.MOTO_DATA.MODES || {
+  race:      { name: 'Şampiyona Yarışı', short: 'YARIŞ' },
+  timetrial: { name: 'Zamana Karşı (Hayalet)', short: 'ZAMANA KARŞI' },
+  freeride:  { name: 'Serbest Sürüş', short: 'SERBEST' },
+};
+const WEATHER_ORDER = ['day', 'sunset', 'night', 'rain'];
+const CAMERA_LABELS = ['KAM: TAKİP', 'KAM: AKSİYON', 'KAM: KOKPİT', 'KAM: TV / SİNEMATİK'];
 const PART_KEYS = Object.keys(PARTS);
 
 const AI_ROSTER = [
@@ -2166,9 +2392,26 @@ let samples = [];
 let trackRamps = [];
 let trackBounds = { minX: 0, maxX: 1, minZ: 0, maxZ: 1 };
 let gantryLights = [];
+let trackFloodLights = [];
+let currentRoadMat = null;
+let currentWeatherId = 'day';
+let currentGameMode = 'race';
 let trackGroup = null;
 let raceLaps = 3;
 let mpPaused = false;
+let photoModeActive = false;
+let photoYaw = 0.65;
+let photoPitch = 0.25;
+let photoDist = 4.6;
+let photoDragging = false;
+let photoLastX = 0;
+let photoLastY = 0;
+let sectorPopupTimer = 0;
+let ghostBikeModel = null;
+let activeGhostSamples = null;
+let currentLapGhostSamples = [];
+let ghostSampleAccum = 0;
+let currentLapSectors = [null, null];
 let landingShakeTimer = 0;
 let stuntPopupTimer = 0;
 let stuntPopupText = '';
@@ -2213,9 +2456,12 @@ const creditsBadge = document.getElementById('creditsBadge');
 const menuPiBadge = document.getElementById('menuPiBadge');
 const activeBikeCard = document.getElementById('activeBikeCard');
 const trackChoices = document.getElementById('trackChoices');
+const trackRecordInfo = document.getElementById('trackRecordInfo');
 const trackHint = document.getElementById('trackHint');
 const menuLapBox = document.getElementById('menuLapBox');
 const lapChoices = document.getElementById('lapChoices');
+const modeChoices = document.getElementById('modeChoices');
+const weatherChoices = document.getElementById('weatherChoices');
 const previewBikeName = document.getElementById('previewBikeName');
 
 const dealerCredits = document.getElementById('dealerCredits');
@@ -2233,6 +2479,9 @@ const mpPlayerList = document.getElementById('mpPlayerList');
 const mpHostControls = document.getElementById('mpHostControls');
 const mpTrackChoices = document.getElementById('mpTrackChoices');
 const mpLapChoices = document.getElementById('mpLapChoices');
+const mpWeatherChoices = document.getElementById('mpWeatherChoices');
+const dynoCanvas = document.getElementById('dynoCanvas');
+const dynoPeakTxt = document.getElementById('dynoPeakTxt');
 
 const garageBikeName = document.getElementById('garageBikeName');
 const garagePiBadge = document.getElementById('garagePiBadge');
@@ -2262,9 +2511,15 @@ const hudBestTime = document.getElementById('hudBestTime');
 const hudLastTimeLbl = document.getElementById('hudLastTimeLbl');
 const hudLastTime = document.getElementById('hudLastTime');
 const hudPiBadge = document.getElementById('hudPiBadge');
+const hudWeatherBadge = document.getElementById('hudWeatherBadge');
 const hudCamBadge = document.getElementById('hudCamBadge');
 const hudBlurBadge = document.getElementById('hudBlurBadge');
 const hudSoundBadge = document.getElementById('hudSoundBadge');
+const draftHud = document.getElementById('draftHud');
+const sectorPopup = document.getElementById('sectorPopup');
+const freerideBar = document.getElementById('freerideBar');
+const freerideInfo = document.getElementById('freerideInfo');
+const photoHud = document.getElementById('photoHud');
 const stuntHud = document.getElementById('stuntHud');
 const hudStuntPts = document.getElementById('hudStuntPts');
 const stuntPopup = document.getElementById('stuntPopup');
@@ -2399,8 +2654,11 @@ function defaultSave() {
     activeBike: starter.id,
     laps: 3,
     track: 'asphalt',
+    weather: 'day',
+    gameMode: 'race',
     motionBlur: true,
     playerName: defaultPlayerName(),
+    records: {},
     garage: {
       [starter.id]: newGarageEntry(starter),
     },
@@ -2426,11 +2684,14 @@ function loadSave() {
     const credits = Number.isFinite(creditsNum) && creditsNum >= 0 ? Math.floor(creditsNum) : START_CREDITS;
     const laps = [1, 3, 5].includes(Number(parsed.laps)) ? Number(parsed.laps) : 3;
     const track = parsed.track && TRACKS[parsed.track] ? parsed.track : 'asphalt';
+    const weather = parsed.weather && WEATHERS[parsed.weather] ? parsed.weather : 'day';
+    const gameMode = parsed.gameMode && MODES[parsed.gameMode] ? parsed.gameMode : 'race';
     const motionBlur = parsed.motionBlur !== false;
+    const records = (parsed.records && typeof parsed.records === 'object') ? parsed.records : {};
     const playerName = typeof parsed.playerName === 'string' && parsed.playerName.trim()
       ? parsed.playerName.trim().slice(0, 16)
       : defaultPlayerName();
-    return { credits, activeBike, laps, track, motionBlur, playerName, garage };
+    return { credits, activeBike, laps, track, weather, gameMode, motionBlur, playerName, records, garage };
   } catch (_) {
     return defaultSave();
   }
@@ -2538,6 +2799,7 @@ function computeSpec(bikeId, entry, overrideParts) {
     nitroDrain,
     nitroRegen,
     exhaustLevel,
+    tiresLevel: clamp(parts.tires || 0, 0, 3),
     suspLevel,
     suspTune: s,
     suspTravel,
@@ -2581,14 +2843,21 @@ function setPiBadgeEl(el, spec) {
 }
 
 /* =========================================================
-   4. WEB AUDIO ENGINE
+   4. MULTI-HARMONIC WEB AUDIO ENGINE v2 (ENGINE, TIRE SCREECH, WIND, BACKFIRE)
    ========================================================= */
 const audio = {
   ctx: null,
   osc1: null,
   osc2: null,
+  oscSub: null,
+  subGain: null,
   filter: null,
   gain: null,
+  skidFilter: null,
+  skidGain: null,
+  windFilter: null,
+  windGain: null,
+  noiseBuf: null,
   master: null,
   muted: false,
   started: false,
@@ -2610,57 +2879,150 @@ const audio = {
 
       this.osc1 = this.ctx.createOscillator();
       this.osc2 = this.ctx.createOscillator();
+      this.oscSub = this.ctx.createOscillator();
       this.osc1.type = 'sawtooth';
       this.osc2.type = 'sawtooth';
+      this.oscSub.type = 'triangle';
       this.osc1.frequency.value = 65;
-      this.osc2.frequency.value = 65 * 1.018;
+      this.osc2.frequency.value = 65 * 1.02;
+      this.oscSub.frequency.value = 32.5;
+
+      this.subGain = this.ctx.createGain();
+      this.subGain.gain.value = 0.42;
 
       this.filter = this.ctx.createBiquadFilter();
       this.filter.type = 'lowpass';
       this.filter.frequency.value = 420;
-      this.filter.Q.value = 4.2;
+      this.filter.Q.value = 4.0;
 
       this.gain = this.ctx.createGain();
       this.gain.gain.value = 0.0;
 
       this.osc1.connect(this.filter);
       this.osc2.connect(this.filter);
+      this.oscSub.connect(this.subGain);
+      this.subGain.connect(this.filter);
       this.filter.connect(this.gain);
       this.gain.connect(this.master);
 
+      // Shared 2-second white-noise buffer for tire screech, wind rush, and backfire pops
+      const sr = this.ctx.sampleRate || 44100;
+      const buf = this.ctx.createBuffer(1, sr * 2, sr);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      this.noiseBuf = buf;
+
+      const skidSrc = this.ctx.createBufferSource();
+      skidSrc.buffer = buf;
+      skidSrc.loop = true;
+      this.skidFilter = this.ctx.createBiquadFilter();
+      this.skidFilter.type = 'bandpass';
+      this.skidFilter.frequency.value = 1150;
+      this.skidFilter.Q.value = 8.5;
+      this.skidGain = this.ctx.createGain();
+      this.skidGain.gain.value = 0.0;
+      skidSrc.connect(this.skidFilter);
+      this.skidFilter.connect(this.skidGain);
+      this.skidGain.connect(this.master);
+
+      const windSrc = this.ctx.createBufferSource();
+      windSrc.buffer = buf;
+      windSrc.loop = true;
+      this.windFilter = this.ctx.createBiquadFilter();
+      this.windFilter.type = 'bandpass';
+      this.windFilter.frequency.value = 520;
+      this.windFilter.Q.value = 1.4;
+      this.windGain = this.ctx.createGain();
+      this.windGain.gain.value = 0.0;
+      windSrc.connect(this.windFilter);
+      this.windFilter.connect(this.windGain);
+      this.windGain.connect(this.master);
+
       this.osc1.start();
       this.osc2.start();
+      this.oscSub.start();
+      skidSrc.start();
+      windSrc.start();
       this.started = true;
     } catch (_) {
       // Ignore audio errors on restricted devices
     }
   },
 
-  updateEngine(rpmNorm, throttle, nitroActive, active, exhaustLevel = 0, electric = false) {
+  updateEngine(rpmNorm, throttle, nitroActive, active, exhaustLevel = 0, electric = false, bikeId = '', skidAmt = 0, kmh = 0, inDraft = false) {
     if (!this.started || !this.ctx) return;
     const now = this.ctx.currentTime;
-    const targetType = electric ? 'triangle' : 'sawtooth';
-    if (this.osc1.type !== targetType) this.osc1.type = targetType;
-    if (this.osc2.type !== targetType) this.osc2.type = targetType;
+    const is2T = bikeId === 'kayo_kt250';
+    const isV4OrCP = bikeId === 'ducati_v4s' || bikeId === 'aprilia_rsv4' || bikeId === 'yam_mt09' || bikeId === 'yam_r1';
+    const isSingle = bikeId === 'ktm_rc390' || bikeId.startsWith('kayo_');
 
     if (electric) {
-      const baseFreq = 160 + rpmNorm * 900 + (nitroActive ? 140 : 0);
+      if (this.osc1.type !== 'triangle') this.osc1.type = 'triangle';
+      if (this.osc2.type !== 'sine') this.osc2.type = 'sine';
+      const baseFreq = 175 + rpmNorm * 960 + (nitroActive ? 160 : 0);
       this.osc1.frequency.setTargetAtTime(baseFreq, now, 0.03);
-      this.osc2.frequency.setTargetAtTime(baseFreq * (nitroActive ? 1.50 : 1.01), now, 0.03);
-      this.filter.frequency.setTargetAtTime(1100 + rpmNorm * 2800 + (nitroActive ? 900 : 0), now, 0.04);
-      const targetGain = active ? (0.04 + throttle * 0.075 + (nitroActive ? 0.035 : 0)) : 0.0;
+      this.osc2.frequency.setTargetAtTime(baseFreq * (nitroActive ? 2.0 : 1.502), now, 0.03);
+      this.oscSub.frequency.setTargetAtTime(baseFreq * 0.5, now, 0.03);
+      this.subGain.gain.setTargetAtTime(0.18, now, 0.04);
+      this.filter.frequency.setTargetAtTime(1200 + rpmNorm * 3100 + (nitroActive ? 900 : 0), now, 0.04);
+      const targetGain = active ? (0.04 + throttle * 0.08 + (nitroActive ? 0.038 : 0)) : 0.0;
       this.gain.gain.setTargetAtTime(targetGain, now, 0.05);
-      return;
+    } else {
+      if (this.osc1.type !== 'sawtooth') this.osc1.type = 'sawtooth';
+      const osc2Type = is2T ? 'square' : 'sawtooth';
+      if (this.osc2.type !== osc2Type) this.osc2.type = osc2Type;
+
+      const lvl = clamp(exhaustLevel || 0, 0, 3);
+      const baseLow = is2T ? 92 : (isSingle ? 46 : (isV4OrCP ? 54 : 64));
+      const span = is2T ? 260 : (isSingle ? 145 : (isV4OrCP ? 190 : 235));
+      const baseFreq = baseLow + rpmNorm * span + (nitroActive ? 36 : 0);
+      const harmRatio = isV4OrCP ? 1.498 : (isSingle ? 2.005 : (nitroActive ? 1.505 : 1.022));
+
+      this.osc1.frequency.setTargetAtTime(baseFreq, now, 0.035);
+      this.osc2.frequency.setTargetAtTime(baseFreq * harmRatio, now, 0.035);
+      this.oscSub.frequency.setTargetAtTime(baseFreq * 0.5, now, 0.04);
+      this.subGain.gain.setTargetAtTime(is2T ? 0.14 : (isV4OrCP || isSingle ? 0.65 : 0.36), now, 0.05);
+      this.filter.frequency.setTargetAtTime((is2T ? 520 : 290) + rpmNorm * (is2T ? 2400 : 1850) + (nitroActive ? 900 : 0) + 165 * lvl, now, 0.045);
+      const baseGain = 0.085 + throttle * 0.145 + (nitroActive ? 0.06 : 0);
+      const targetGain = active ? baseGain * (1 + 0.14 * lvl) : 0.0;
+      this.gain.gain.setTargetAtTime(targetGain, now, 0.055);
     }
 
-    const lvl = clamp(exhaustLevel || 0, 0, 3);
-    const baseFreq = 58 + rpmNorm * 195 + (nitroActive ? 34 : 0);
-    this.osc1.frequency.setTargetAtTime(baseFreq, now, 0.04);
-    this.osc2.frequency.setTargetAtTime(baseFreq * (nitroActive ? 1.505 : 1.02), now, 0.04);
-    this.filter.frequency.setTargetAtTime(280 + rpmNorm * 1750 + (nitroActive ? 900 : 0) + 150 * lvl, now, 0.05);
-    const baseGain = 0.09 + throttle * 0.14 + (nitroActive ? 0.06 : 0);
-    const targetGain = active ? baseGain * (1 + 0.15 * lvl) : 0.0;
-    this.gain.gain.setTargetAtTime(targetGain, now, 0.06);
+    // Tire screech / dirt skid audio
+    if (this.skidGain && this.skidFilter) {
+      const isOff = trackSurface !== 'asphalt';
+      this.skidFilter.frequency.setTargetAtTime(isOff ? 360 : (1080 + rpmNorm * 320), now, 0.05);
+      this.skidFilter.Q.setTargetAtTime(isOff ? 2.0 : 8.5, now, 0.05);
+      const sg = active ? clamp(skidAmt, 0, 1) * (isOff ? 0.12 : 0.10) : 0;
+      this.skidGain.gain.setTargetAtTime(sg, now, 0.04);
+    }
+
+    // High-speed aerodynamic wind rush (+ slipstream whoosh)
+    if (this.windGain && this.windFilter) {
+      const wNorm = clamp((kmh - 85) / 230, 0, 1);
+      this.windFilter.frequency.setTargetAtTime(420 + wNorm * 950 + (inDraft ? 280 : 0), now, 0.08);
+      const wg = active ? (wNorm * wNorm * 0.085 + (inDraft ? 0.035 : 0)) : 0;
+      this.windGain.gain.setTargetAtTime(wg, now, 0.08);
+    }
+  },
+
+  backfire(intensity = 1.0) {
+    if (!this.started || !this.ctx || this.muted || !this.noiseBuf) return;
+    const now = this.ctx.currentTime;
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noiseBuf;
+    src.playbackRate.value = 0.65 + Math.random() * 0.5;
+    const flt = this.ctx.createBiquadFilter();
+    flt.type = 'bandpass';
+    flt.frequency.setValueAtTime(185 + Math.random() * 140, now);
+    flt.Q.value = 2.4;
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(0.24 * clamp(intensity, 0.3, 1.4), now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+    src.connect(flt);
+    flt.connect(g);
+    g.connect(this.master);
+    src.start(now, Math.random() * 1.2, 0.10);
   },
 
   beep(freq = 520, dur = 0.14, vol = 0.22) {
@@ -2775,38 +3137,29 @@ try {
   motionBlurPass = null;
 }
 
-// Sky gradient dome
-(function createSkyDome() {
-  const skyGeo = new THREE.SphereGeometry(1600, 32, 18);
-  const skyCanvas = document.createElement('canvas');
-  skyCanvas.width = 16;
-  skyCanvas.height = 256;
-  const ctx = skyCanvas.getContext('2d');
-  const grad = ctx.createLinearGradient(0, 0, 0, 256);
-  grad.addColorStop(0.0, '#1e64c8');
-  grad.addColorStop(0.32, '#4ea3f1');
-  grad.addColorStop(0.50, '#a8dbff');
-  grad.addColorStop(0.56, '#ffdcb0');
-  grad.addColorStop(1.0, '#88b480');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 16, 256);
-  const tex = new THREE.CanvasTexture(skyCanvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  const skyMat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false });
-  scene.add(new THREE.Mesh(skyGeo, skyMat));
+// Dynamic Sky Dome, PMREM PBR Reflection Map, Rain Streaks & Bike SpotLight
+const skyCanvas = document.createElement('canvas');
+skyCanvas.width = 256;
+skyCanvas.height = 256;
+const skyCtx = skyCanvas.getContext('2d');
+const skyTex = new THREE.CanvasTexture(skyCanvas);
+skyTex.colorSpace = THREE.SRGBColorSpace;
+const skyMesh = new THREE.Mesh(
+  new THREE.SphereGeometry(1600, 32, 18),
+  new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false })
+);
+scene.add(skyMesh);
 
-  // Visible sun disc
-  const sunGeo = new THREE.SphereGeometry(32, 16, 16);
-  const sunMat = new THREE.MeshBasicMaterial({ color: '#fff3cf', fog: false });
-  const sun = new THREE.Mesh(sunGeo, sunMat);
-  sun.position.set(520, 460, -680);
-  scene.add(sun);
-})();
+const sunMat = new THREE.MeshBasicMaterial({ color: '#fff3cf', fog: false });
+const sunMesh = new THREE.Mesh(new THREE.SphereGeometry(34, 16, 16), sunMat);
+sunMesh.position.set(520, 460, -680);
+scene.add(sunMesh);
 
 const hemiLight = new THREE.HemisphereLight('#d4eeff', '#4b6e35', 0.85);
 scene.add(hemiLight);
 
 const dirLight = new THREE.DirectionalLight('#fff2d6', 2.0);
+const dirLightOffset = new THREE.Vector3(65, 110, -55);
 dirLight.position.set(80, 120, -60);
 dirLight.castShadow = true;
 dirLight.shadow.mapSize.set(2048, 2048);
@@ -2820,6 +3173,307 @@ dirLight.shadow.camera.bottom = -sc;
 dirLight.shadow.bias = -0.0005;
 scene.add(dirLight);
 scene.add(dirLight.target);
+
+// Real working player bike 3D headlight SpotLight (illuminates road & obstacles at Night / Rain!)
+const playerHeadlight = new THREE.SpotLight('#fff5de', 0, 88, 0.56, 0.58, 1.3);
+playerHeadlight.castShadow = false;
+const playerHeadlightTarget = new THREE.Object3D();
+playerHeadlightTarget.position.set(0, 0.25, 22.0);
+
+let pmremGen = null;
+let currentEnvRT = null;
+try {
+  pmremGen = new THREE.PMREMGenerator(renderer);
+  pmremGen.compileEquirectangularShader();
+} catch (_) {
+  pmremGen = null;
+}
+
+function updateProceduralEnvMap(preset) {
+  if (!pmremGen) return;
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(preset.envBg);
+
+  const dome = new THREE.Mesh(
+    new THREE.SphereGeometry(40, 20, 12),
+    new THREE.MeshBasicMaterial({ color: preset.envSky, side: THREE.BackSide })
+  );
+  envScene.add(dome);
+
+  const ground = new THREE.Mesh(
+    new THREE.CircleGeometry(39, 20),
+    new THREE.MeshBasicMaterial({ color: preset.envGround, side: THREE.DoubleSide })
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -4;
+  envScene.add(ground);
+
+  // Studio / horizon specular reflection panels so chrome, gold forks, visors & metallic clearcoat gleam!
+  const panelMat1 = new THREE.MeshBasicMaterial({ color: preset.envHighlight, side: THREE.DoubleSide });
+  const p1 = new THREE.Mesh(new THREE.PlaneGeometry(34, 9), panelMat1);
+  p1.position.set(16, 15, -18);
+  p1.lookAt(0, 0, 0);
+  envScene.add(p1);
+
+  const panelMat2 = new THREE.MeshBasicMaterial({ color: preset.envHorizon, side: THREE.DoubleSide });
+  const p2 = new THREE.Mesh(new THREE.PlaneGeometry(46, 6), panelMat2);
+  p2.position.set(-18, 7, 16);
+  p2.lookAt(0, 0, 0);
+  envScene.add(p2);
+
+  const nextRT = pmremGen.fromScene(envScene, 0.04);
+  if (currentEnvRT) currentEnvRT.dispose();
+  currentEnvRT = nextRT;
+  scene.environment = currentEnvRT.texture;
+}
+
+// 3D Falling Rain Streaks System (tracks camera seamlessly)
+const RAIN_COUNT = 520;
+const rainGeo = new THREE.BufferGeometry();
+const rainPositions = new Float32Array(RAIN_COUNT * 6);
+const rainSeeds = new Float32Array(RAIN_COUNT * 3);
+for (let i = 0; i < RAIN_COUNT; i++) {
+  const rx = (Math.random() - 0.5) * 52;
+  const ry = Math.random() * 24;
+  const rz = (Math.random() - 0.5) * 52;
+  rainSeeds[i * 3] = rx;
+  rainSeeds[i * 3 + 1] = ry;
+  rainSeeds[i * 3 + 2] = rz;
+}
+rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPositions, 3));
+const rainMat = new THREE.LineBasicMaterial({ color: '#c4def7', transparent: true, opacity: 0.42 });
+const rainLines = new THREE.LineSegments(rainGeo, rainMat);
+rainLines.visible = false;
+rainLines.frustumCulled = false;
+scene.add(rainLines);
+
+function updateRain(dt) {
+  if (!rainLines.visible) return;
+  const cx = camera.position.x;
+  const cy = camera.position.y;
+  const cz = camera.position.z;
+  const pos = rainGeo.attributes.position.array;
+  const fall = 32 * dt;
+  const slantX = -2.2 * dt;
+  for (let i = 0; i < RAIN_COUNT; i++) {
+    let sx = rainSeeds[i * 3] + slantX;
+    let sy = rainSeeds[i * 3 + 1] - fall;
+    let sz = rainSeeds[i * 3 + 2];
+    if (sy < -6) {
+      sy += 26;
+      sx = (Math.random() - 0.5) * 52;
+      sz = (Math.random() - 0.5) * 52;
+    }
+    rainSeeds[i * 3] = sx;
+    rainSeeds[i * 3 + 1] = sy;
+    rainSeeds[i * 3 + 2] = sz;
+    const wx = cx + sx;
+    const wy = cy + sy;
+    const wz = cz + sz;
+    const o = i * 6;
+    pos[o] = wx;
+    pos[o + 1] = wy;
+    pos[o + 2] = wz;
+    pos[o + 3] = wx - 0.09;
+    pos[o + 4] = wy - 1.15;
+    pos[o + 5] = wz - 0.06;
+  }
+  rainGeo.attributes.position.needsUpdate = true;
+}
+
+const WEATHER_PRESETS = {
+  day: {
+    skyStops: [[0.0, '#1859bd'], [0.34, '#4ca2f2'], [0.50, '#a9dcff'], [0.56, '#ffe2ba'], [1.0, '#7ea876']],
+    fog: '#9fd0f7', fogNear: 165, fogFar: 1060,
+    hemiSky: '#d8f0ff', hemiGnd: '#4b6e35', hemiInt: 0.88,
+    dirCol: '#fff3d8', dirInt: 2.05, dirOff: [65, 110, -55],
+    sunCol: '#fff5d4', sunPos: [520, 460, -680], sunVis: true, stars: false,
+    exposure: 1.09,
+    envBg: '#62a4e8', envSky: '#98ccff', envGround: '#3b4a36', envHighlight: '#ffffff', envHorizon: '#ffe7c2',
+  },
+  sunset: {
+    skyStops: [[0.0, '#1a1c42'], [0.24, '#5e2b5c'], [0.42, '#c84b31'], [0.52, '#ff9a3c'], [0.57, '#ffd36b'], [1.0, '#3d2c28']],
+    fog: '#d97e54', fogNear: 130, fogFar: 920,
+    hemiSky: '#ffb27a', hemiGnd: '#3c2a24', hemiInt: 0.78,
+    dirCol: '#ff9642', dirInt: 2.25, dirOff: [115, 42, -95],
+    sunCol: '#ffb84d', sunPos: [620, 145, -580], sunVis: true, stars: false,
+    exposure: 1.06,
+    envBg: '#91463a', envSky: '#e07b4f', envGround: '#2b1e1c', envHighlight: '#ffd28a', envHorizon: '#ff8538',
+  },
+  night: {
+    skyStops: [[0.0, '#040711'], [0.35, '#091226'], [0.52, '#132342'], [0.58, '#192a48'], [1.0, '#080d16']],
+    fog: '#0b1426', fogNear: 105, fogFar: 760,
+    hemiSky: '#3c629e', hemiGnd: '#101622', hemiInt: 0.56,
+    dirCol: '#9ec0ff', dirInt: 0.62, dirOff: [-75, 95, -60],
+    sunCol: '#dceaff', sunPos: [-480, 420, -640], sunVis: true, stars: true,
+    exposure: 1.14,
+    envBg: '#0c162b', envSky: '#1c3159', envGround: '#0a0e16', envHighlight: '#a8ccff', envHorizon: '#ffaa55',
+  },
+  rain: {
+    skyStops: [[0.0, '#27313d'], [0.35, '#435161'], [0.52, '#68788a'], [0.58, '#778796'], [1.0, '#36423c']],
+    fog: '#637384', fogNear: 75, fogFar: 580,
+    hemiSky: '#98acc0', hemiGnd: '#2e3836', hemiInt: 0.85,
+    dirCol: '#c7d8ea', dirInt: 0.95, dirOff: [50, 105, -45],
+    sunCol: '#cfdbe6', sunPos: [520, 460, -680], sunVis: false, stars: false,
+    exposure: 1.04,
+    envBg: '#4c5c6e', envSky: '#7d90a3', envGround: '#222930', envHighlight: '#dce9f5', envHorizon: '#9fb2c4',
+  },
+};
+
+function isHeadlightWeather(wid = currentWeatherId) {
+  return Boolean(WEATHERS[wid] && WEATHERS[wid].lights);
+}
+
+function updateRoadWetness() {
+  if (!currentRoadMat) return;
+  const isWet = currentWeatherId === 'rain';
+  const isOff = trackSurface === 'dirt' || trackSurface === 'downhill';
+  if (isWet) {
+    currentRoadMat.roughness = isOff ? 0.44 : 0.19;
+    currentRoadMat.metalness = isOff ? 0.10 : 0.34;
+  } else {
+    currentRoadMat.roughness = isOff ? 0.95 : 0.82;
+    currentRoadMat.metalness = isOff ? 0.0 : 0.06;
+  }
+  currentRoadMat.needsUpdate = true;
+}
+
+function syncAllBikeLights() {
+  const lightsOn = isHeadlightWeather();
+  const isSunset = currentWeatherId === 'sunset';
+  for (const r of (typeof allRacers !== 'undefined' ? allRacers : [])) {
+    if (!r || !r.model) continue;
+    if (r.model.headlightCone) r.model.headlightCone.visible = lightsOn;
+    if (r.model.headlightMat && r.model.headlightMat.emissiveIntensity !== undefined) {
+      r.model.headlightMat.emissiveIntensity = lightsOn ? 4.2 : (isSunset ? 2.4 : 1.4);
+    }
+    if (r.model.brakeLightMat && !r.isPlayer) {
+      r.model.brakeLightMat.emissiveIntensity = lightsOn ? 0.95 : 0.38;
+    }
+  }
+  playerHeadlight.intensity = lightsOn ? 48.0 : (isSunset ? 10.0 : 0.0);
+  for (const fl of trackFloodLights) {
+    const floodOn = lightsOn || isSunset;
+    if (fl.bulbMat) fl.bulbMat.color.set(floodOn ? '#fff2d6' : '#3a4250');
+    if (fl.cone) fl.cone.visible = lightsOn;
+    if (fl.pointLight) fl.pointLight.intensity = lightsOn ? 28.0 : (isSunset ? 8.0 : 0.0);
+  }
+}
+
+function applyWeather(weatherId) {
+  const wid = WEATHERS[weatherId] ? weatherId : 'day';
+  currentWeatherId = wid;
+  const p = WEATHER_PRESETS[wid] || WEATHER_PRESETS.day;
+
+  const grad = skyCtx.createLinearGradient(0, 0, 0, 256);
+  for (const [stop, col] of p.skyStops) grad.addColorStop(stop, col);
+  skyCtx.fillStyle = grad;
+  skyCtx.fillRect(0, 0, 256, 256);
+
+  if (p.stars) {
+    const srng = seededRandom(2049);
+    for (let i = 0; i < 220; i++) {
+      const sx = srng() * 256;
+      const sy = srng() * 124;
+      const alpha = 0.35 + srng() * 0.65;
+      skyCtx.fillStyle = `rgba(235, 244, 255, ${alpha.toFixed(2)})`;
+      skyCtx.fillRect(sx, sy, srng() < 0.2 ? 2 : 1, srng() < 0.2 ? 2 : 1);
+    }
+  }
+  skyTex.needsUpdate = true;
+
+  scene.background.set(p.fog);
+  scene.fog.color.set(p.fog);
+  scene.fog.near = p.fogNear;
+  scene.fog.far = p.fogFar;
+
+  hemiLight.color.set(p.hemiSky);
+  hemiLight.groundColor.set(p.hemiGnd);
+  hemiLight.intensity = p.hemiInt;
+
+  dirLight.color.set(p.dirCol);
+  dirLight.intensity = p.dirInt;
+  dirLightOffset.set(p.dirOff[0], p.dirOff[1], p.dirOff[2]);
+
+  sunMat.color.set(p.sunCol);
+  sunMesh.position.set(p.sunPos[0], p.sunPos[1], p.sunPos[2]);
+  sunMesh.visible = p.sunVis;
+
+  renderer.toneMappingExposure = p.exposure;
+  rainLines.visible = Boolean(WEATHERS[wid] && WEATHERS[wid].rain);
+
+  updateProceduralEnvMap(p);
+  updateRoadWetness();
+  syncAllBikeLights();
+
+  if (hudWeatherBadge) {
+    hudWeatherBadge.textContent = `HAVA: ${WEATHERS[wid].short}`;
+  }
+}
+
+let sharedBeamConeMat = null;
+function getHeadlightBeamMaterial() {
+  if (sharedBeamConeMat) return sharedBeamConeMat;
+  const c = document.createElement('canvas');
+  c.width = 64;
+  c.height = 128;
+  const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, 128);
+  g.addColorStop(0.0, 'rgba(255, 248, 222, 0.0)');
+  g.addColorStop(0.35, 'rgba(255, 246, 214, 0.07)');
+  g.addColorStop(0.85, 'rgba(255, 248, 225, 0.22)');
+  g.addColorStop(1.0, 'rgba(255, 252, 238, 0.34)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 64, 128);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  sharedBeamConeMat = new THREE.MeshBasicMaterial({
+    map: tex,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+  return sharedBeamConeMat;
+}
+
+function createBikeHeadlightCone(nosePos) {
+  const grp = new THREE.Group();
+  const coneGeo = new THREE.ConeGeometry(1.85, 13.5, 16, 1, true);
+  const cone = new THREE.Mesh(coneGeo, getHeadlightBeamMaterial());
+  // Cone tip is at +Y (+6.75); rotate.x = -Math.PI/2 puts tip at -Z (bike origin) and wide open base forward at +Z!
+  cone.rotation.x = -Math.PI / 2;
+  cone.position.set(0, -0.38, 6.75);
+  grp.add(cone);
+  if (nosePos) {
+    grp.position.set(nosePos.x, Math.max(0.68, nosePos.y - 0.06), nosePos.z + 0.04);
+  } else {
+    grp.position.set(0, 0.78, 0.80);
+  }
+  grp.rotation.x = 0.06;
+  grp.visible = isHeadlightWeather();
+  return grp;
+}
+
+function makeMicroBumpTexture(seed = 303) {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#808080';
+  ctx.fillRect(0, 0, 256, 256);
+  const rng = seededRandom(seed);
+  for (let i = 0; i < 9500; i++) {
+    const v = Math.floor(95 + rng() * 75);
+    ctx.fillStyle = `rgb(${v},${v},${v})`;
+    ctx.fillRect(rng() * 256, rng() * 256, 2, 2);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(4, 90);
+  return tex;
+}
 
 /* =========================================================
    6. PROCEDURAL CANVAS TEXTURES
@@ -3671,6 +4325,7 @@ function buildTrack(trackId) {
   }
   trackGroup = new THREE.Group();
   gantryLights = [];
+  trackFloodLights = [];
   trackRamps = [];
 
   if (isDownhill) {
@@ -4054,15 +4709,19 @@ function buildTrack(trackId) {
   runoffMesh.receiveShadow = true;
   trackGroup.add(runoffMesh);
 
-  // Road / Trail surface ribbon
+  // Road / Trail surface ribbon with micro-bump detail & dynamic wet reflection support
   const roadTex = isDownhill
     ? makeTrailSoilTexture(isDhCanyon)
     : (isDirt ? makeDirtTexture() : makeAsphaltTexture());
   const roadMat = new THREE.MeshStandardMaterial({
     map: roadTex,
-    roughness: (isDirt || isDownhill) ? 0.96 : 0.85,
-    metalness: (isDirt || isDownhill) ? 0.0 : 0.05,
+    bumpMap: makeMicroBumpTexture(isDownhill ? 919 : (isDirt ? 616 : 313)),
+    bumpScale: (isDirt || isDownhill) ? 0.042 : 0.016,
+    roughness: (isDirt || isDownhill) ? 0.95 : 0.82,
+    metalness: (isDirt || isDownhill) ? 0.0 : 0.06,
   });
+  currentRoadMat = roadMat;
+  updateRoadWetness();
   const roadMesh = new THREE.Mesh(
     buildRibbonGeometry(-TRACK_HALF_WIDTH, TRACK_HALF_WIDTH, 0.03, Math.round(trackLength / (isDownhill ? 14 : 20))),
     roadMat
@@ -4122,11 +4781,11 @@ function buildTrack(trackId) {
     trackGroup.add(buildGantryArch(samples[0], bannerText, true));
   }
 
-  // Corner chevron boards
+  // Corner chevron boards & Stadium Floodlight Towers (illuminate track at Sunset / Night / Rain!)
   {
     const matLeft = new THREE.MeshStandardMaterial({ map: makeChevronTexture(-1), roughness: 0.6 });
     const matRight = new THREE.MeshStandardMaterial({ map: makeChevronTexture(1), roughness: 0.6 });
-    const postMat = new THREE.MeshStandardMaterial({ color: '#262d38' });
+    const postMat = new THREE.MeshStandardMaterial({ color: '#262d38', metalness: 0.5, roughness: 0.45 });
     const boardGeo = new THREE.BoxGeometry(3.2, 1.5, 0.25);
     const postGeo = new THREE.BoxGeometry(0.2, 1.4, 0.2);
 
@@ -4146,6 +4805,59 @@ function buildTrack(trackId) {
       g.add(post, board);
       trackGroup.add(g);
     }
+
+    // Trackside Stadium Floodlight Towers around circuit / trail
+    const towerStep = Math.floor(SAMPLES_N / 14);
+    const poleGeo = new THREE.CylinderGeometry(0.16, 0.24, 9.6, 8);
+    const armGeo = new THREE.BoxGeometry(0.22, 0.22, 2.4);
+    const headGeo = new THREE.BoxGeometry(1.75, 0.55, 0.35);
+    const bulbMat = new THREE.MeshBasicMaterial({ color: '#3a4250' });
+    const floodConeGeo = new THREE.ConeGeometry(5.6, 11.5, 14, 1, true);
+    let lightIdx = 0;
+    for (let i = 20; i < SAMPLES_N - 25; i += towerStep) {
+      const s = samples[i];
+      const side = (lightIdx % 2 === 0) ? -1 : 1;
+      const tx = s.p.x + s.n.x * (side * (BARRIER_OFFSET + 2.2));
+      const tz = s.p.z + s.n.z * (side * (BARRIER_OFFSET + 2.2));
+      const tg = new THREE.Group();
+      tg.position.set(tx, s.p.y || 0, tz);
+      // Aim inward perpendicular to track centerline
+      const aimAngle = Math.atan2(-side * s.n.x, -side * s.n.z);
+      tg.rotation.y = aimAngle;
+
+      const pole = new THREE.Mesh(poleGeo, postMat);
+      pole.position.y = 4.8;
+      tg.add(pole);
+
+      const arm = new THREE.Mesh(armGeo, postMat);
+      arm.position.set(0, 9.5, 1.0);
+      arm.rotation.x = 0.22;
+      tg.add(arm);
+
+      const head = new THREE.Mesh(headGeo, bulbMat);
+      head.position.set(0, 9.3, 2.05);
+      head.rotation.x = 0.65;
+      tg.add(head);
+
+      const cone = new THREE.Mesh(floodConeGeo, getHeadlightBeamMaterial());
+      cone.position.set(0, 4.1, 4.5);
+      cone.rotation.x = -0.36;
+      cone.visible = isHeadlightWeather();
+      tg.add(cone);
+
+      // Add real PointLight on alternating key floodlight towers for warm tarmac pools without hurting FPS
+      let pt = null;
+      if (lightIdx % 3 === 0) {
+        pt = new THREE.PointLight('#ffe7c0', isHeadlightWeather() ? 28.0 : 0.0, 46, 1.5);
+        pt.position.set(0, 8.8, 3.2);
+        tg.add(pt);
+      }
+
+      trackFloodLights.push({ bulbMat, cone, pointLight: pt });
+      trackGroup.add(tg);
+      lightIdx++;
+    }
+    syncAllBikeLights();
   }
 
   // Grandstands
@@ -4374,6 +5086,7 @@ function createBikeFromTemplate(opts = {}) {
   const paintMat = clonedMats.Paint_Primary || new THREE.MeshStandardMaterial({ color: primary });
   const secondaryMat = clonedMats.Paint_Secondary || new THREE.MeshStandardMaterial({ color: secondary });
   const accentSuitMat = clonedMats.Suit_Accent || new THREE.MeshStandardMaterial({ color: secondary });
+  const headlightMat = clonedMats.Headlight || new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#fff4cf', emissiveIntensity: 1.6 });
   const brakeLightMat = clonedMats.BrakeLight || new THREE.MeshStandardMaterial({ color: '#800808', emissive: '#ff1a1a', emissiveIntensity: 0.35 });
 
   // Race number decals placed at Blender anchor Empties (inside sprungGroup)
@@ -4420,6 +5133,9 @@ function createBikeFromTemplate(opts = {}) {
     exhaustFlames.push(flame);
   }
 
+  const headlightCone = createBikeHeadlightCone(numNose ? numNose.position : null);
+  sprungGroup.add(headlightCone);
+
   if (tagName) {
     const sprite = makeNameSprite(tagName, primary);
     sprite.position.set(0, 2.25, 0);
@@ -4437,6 +5153,8 @@ function createBikeFromTemplate(opts = {}) {
     paintMat,
     secondaryMat,
     accentSuitMat,
+    headlightMat,
+    headlightCone,
     brakeLightMat,
     flameMat,
     exhaustFlames,
@@ -4771,6 +5489,9 @@ function createBike(opts = {}) {
   }
   leanPivot.add(sprungGroup);
 
+  const headlightCone = createBikeHeadlightCone({ x: 0, y: 0.98, z: 0.88 });
+  sprungGroup.add(headlightCone);
+
   if (tagName) {
     const sprite = makeNameSprite(tagName, primary);
     sprite.position.set(0, 2.38, 0);
@@ -4788,6 +5509,8 @@ function createBike(opts = {}) {
     paintMat,
     secondaryMat,
     accentSuitMat,
+    headlightMat,
+    headlightCone,
     brakeLightMat,
     flameMat,
     exhaustFlames,
@@ -4795,31 +5518,101 @@ function createBike(opts = {}) {
   };
 }
 
-// Create dust / tire-smoke particle pool
+// Create dust / tire-smoke / rain-spray particle pool
 const dustParticles = [];
 const dustGeo = new THREE.SphereGeometry(0.28, 6, 6);
 const dustMatDirt = new THREE.MeshBasicMaterial({ color: '#c4b183', transparent: true, opacity: 0.55 });
 const dustMatSmoke = new THREE.MeshBasicMaterial({ color: '#eef3fa', transparent: true, opacity: 0.62 });
-for (let i = 0; i < 48; i++) {
+const dustMatSpray = new THREE.MeshBasicMaterial({ color: '#cde5fc', transparent: true, opacity: 0.36 });
+for (let i = 0; i < 64; i++) {
   const m = new THREE.Mesh(dustGeo, dustMatDirt);
   m.visible = false;
   scene.add(m);
   dustParticles.push({ mesh: m, life: 0, maxLife: 0.55, vx: 0, vy: 0, vz: 0, smoke: false });
 }
 let dustCursor = 0;
-function spawnDust(x, z, y = 0, isSmoke = false) {
+function spawnDust(x, z, y = 0, isSmoke = false, isSpray = false) {
   const p = dustParticles[dustCursor];
   dustCursor = (dustCursor + 1) % dustParticles.length;
-  p.smoke = Boolean(isSmoke);
-  p.mesh.material = isSmoke ? dustMatSmoke : dustMatDirt;
+  p.smoke = Boolean(isSmoke || isSpray);
+  p.mesh.material = isSpray ? dustMatSpray : (isSmoke ? dustMatSmoke : dustMatDirt);
   p.mesh.position.set(x + (Math.random() - 0.5) * 0.55, y + 0.18, z + (Math.random() - 0.5) * 0.55);
-  p.vx = (Math.random() - 0.5) * (isSmoke ? 3.0 : 2.4);
-  p.vy = (isSmoke ? 1.5 : 1.2) + Math.random() * 2.2;
-  p.vz = (Math.random() - 0.5) * (isSmoke ? 3.0 : 2.4);
-  p.maxLife = isSmoke ? 0.72 : 0.55;
+  p.vx = (Math.random() - 0.5) * (p.smoke ? 2.8 : 2.4);
+  p.vy = (isSpray ? 1.8 : (isSmoke ? 1.5 : 1.2)) + Math.random() * 2.1;
+  p.vz = (Math.random() - 0.5) * (p.smoke ? 2.8 : 2.4);
+  p.maxLife = isSpray ? 0.45 : (isSmoke ? 0.72 : 0.55);
   p.life = p.maxLife;
-  p.mesh.scale.setScalar(isSmoke ? 0.85 : 0.7);
+  p.mesh.scale.setScalar(isSpray ? 0.65 : (isSmoke ? 0.85 : 0.7));
   p.mesh.visible = true;
+}
+
+// Persistent 3D Tire Rubber Skidmark Pool (hard braking, stoppies, burnouts & 360° donuts!)
+const SKID_POOL_N = 180;
+const skidPool = [];
+const skidGeo = new THREE.PlaneGeometry(0.22, 0.95);
+const skidMatAsphalt = new THREE.MeshBasicMaterial({ color: '#0d0f13', transparent: true, opacity: 0.56, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+const skidMatDirt = new THREE.MeshBasicMaterial({ color: '#382212', transparent: true, opacity: 0.48, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+for (let i = 0; i < SKID_POOL_N; i++) {
+  const sm = new THREE.Mesh(skidGeo, skidMatAsphalt);
+  sm.rotation.x = -Math.PI / 2;
+  sm.visible = false;
+  scene.add(sm);
+  skidPool.push(sm);
+}
+let skidCursor = 0;
+function spawnSkidMark(x, y, z, yaw, isDirtSurf = false) {
+  const sm = skidPool[skidCursor];
+  skidCursor = (skidCursor + 1) % SKID_POOL_N;
+  sm.material = isDirtSurf ? skidMatDirt : skidMatAsphalt;
+  sm.position.set(x, y + 0.046, z);
+  sm.rotation.order = 'YXZ';
+  sm.rotation.y = yaw;
+  sm.rotation.x = -Math.PI / 2;
+  sm.visible = true;
+}
+function clearSkidMarks() {
+  for (const sm of skidPool) sm.visible = false;
+}
+
+// 3D Aerodynamic Slipstream / High-Speed Wind Streaks
+const windStreaks = [];
+const windStreakGeo = new THREE.BoxGeometry(0.025, 0.025, 2.8);
+const windStreakMat = new THREE.MeshBasicMaterial({ color: '#aeeeff', transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false });
+for (let i = 0; i < 18; i++) {
+  const wm = new THREE.Mesh(windStreakGeo, windStreakMat);
+  wm.visible = false;
+  scene.add(wm);
+  windStreaks.push({ mesh: wm, life: 0, vx: 0, vy: 0, vz: 0 });
+}
+let windStreakCursor = 0;
+function spawnWindStreak(px, py, pz, yaw) {
+  const w = windStreaks[windStreakCursor];
+  windStreakCursor = (windStreakCursor + 1) % windStreaks.length;
+  const fx = Math.sin(yaw);
+  const fz = Math.cos(yaw);
+  const rx = -fz;
+  const rz = fx;
+  const lat = (Math.random() < 0.5 ? -1 : 1) * (0.65 + Math.random() * 1.4);
+  const up = 0.55 + Math.random() * 1.35;
+  w.mesh.position.set(px + fx * 6.5 + rx * lat, py + up, pz + fz * 6.5 + rz * lat);
+  w.mesh.rotation.y = yaw;
+  w.vx = -fx * 38;
+  w.vy = 0;
+  w.vz = -fz * 38;
+  w.life = 0.22;
+  w.mesh.visible = true;
+}
+function updateWindStreaks(dt) {
+  for (const w of windStreaks) {
+    if (w.life <= 0) continue;
+    w.life -= dt;
+    if (w.life <= 0) {
+      w.mesh.visible = false;
+      continue;
+    }
+    w.mesh.position.x += w.vx * dt;
+    w.mesh.position.z += w.vz * dt;
+  }
 }
 
 // Tail-scrape spark particle pool (12 o'clock wheelie scrape & loop-out)
@@ -5059,11 +5852,140 @@ function getActiveGridSlots() {
 
 let remoteRacers = [];
 
+function attachPlayerHeadlight(model) {
+  if (!model || !model.sprungGroup) return;
+  const nose = model.sprungGroup.getObjectByName('NumberNose');
+  if (nose) {
+    playerHeadlight.position.set(nose.position.x, Math.max(0.68, nose.position.y - 0.05), nose.position.z + 0.06);
+  } else {
+    playerHeadlight.position.set(0, 0.82, 0.82);
+  }
+  playerHeadlightTarget.position.set(0, 0.10, 24.0);
+  model.sprungGroup.add(playerHeadlight);
+  model.sprungGroup.add(playerHeadlightTarget);
+  playerHeadlight.target = playerHeadlightTarget;
+  syncAllBikeLights();
+}
+
+function clearGhostBike() {
+  if (ghostBikeModel && ghostBikeModel.group) {
+    scene.remove(ghostBikeModel.group);
+  }
+  ghostBikeModel = null;
+  activeGhostSamples = null;
+}
+
+function setupGhostBikeForTrack(trackId) {
+  clearGhostBike();
+  if (net.mode !== 'off' || currentGameMode !== 'timetrial') return;
+  const rec = save.records && save.records[trackId];
+  if (!rec || !Array.isArray(rec.ghost) || rec.ghost.length < 4) return;
+  const gBike = getBikeById(rec.bikeId || save.activeBike);
+  const gm = createBike({
+    bikeId: gBike.id,
+    primary: '#00f0ff',
+    secondary: '#0088cc',
+    rim: '#70f8ff',
+    number: 1,
+    style: gBike.style,
+    tagName: `HAYALET · ${formatTime(rec.bestTime)}`,
+  });
+  const holoMat = new THREE.MeshBasicMaterial({
+    color: '#00f0ff',
+    transparent: true,
+    opacity: 0.30,
+    depthWrite: false,
+  });
+  gm.leanPivot.traverse((o) => {
+    if (o.isMesh) {
+      o.castShadow = false;
+      o.receiveShadow = false;
+      o.material = holoMat;
+    }
+  });
+  if (gm.headlightCone) gm.headlightCone.visible = false;
+  for (const fl of gm.exhaustFlames) fl.visible = false;
+  gm.group.visible = false;
+  scene.add(gm.group);
+  ghostBikeModel = gm;
+  activeGhostSamples = rec.ghost;
+}
+
+function updateGhostVisual(lapElapsed) {
+  if (!ghostBikeModel || !activeGhostSamples || activeGhostSamples.length < 2) return;
+  const arr = activeGhostSamples;
+  const last = arr[arr.length - 1];
+  if (lapElapsed < 0 || lapElapsed > last[0] + 1.5) {
+    ghostBikeModel.group.visible = false;
+    return;
+  }
+  ghostBikeModel.group.visible = true;
+  let hi = 1;
+  while (hi < arr.length - 1 && arr[hi][0] < lapElapsed) hi++;
+  const a = arr[hi - 1];
+  const b = arr[hi];
+  const span = Math.max(0.001, b[0] - a[0]);
+  const f = clamp((lapElapsed - a[0]) / span, 0, 1);
+  const gx = lerp(a[1], b[1], f);
+  const gy = lerp(a[2], b[2], f);
+  const gz = lerp(a[3], b[3], f);
+  const gyaw = lerpAngle(a[4], b[4], f);
+  const glean = lerp(a[5], b[5], f);
+  ghostBikeModel.group.position.set(gx, gy, gz);
+  ghostBikeModel.group.rotation.y = gyaw;
+  ghostBikeModel.leanPivot.rotation.set(0, 0, glean);
+}
+
+function triggerSectorPopup(sectorNum, curSplit, refSplit) {
+  if (!sectorPopup) return;
+  if (refSplit == null || !isFinite(refSplit)) {
+    sectorPopup.textContent = `SEKTÖR ${sectorNum} · ${formatTime(curSplit)}`;
+    sectorPopup.className = 'italic-bold fast';
+  } else {
+    const diff = curSplit - refSplit;
+    const sign = diff <= 0 ? '-' : '+';
+    sectorPopup.textContent = `SEKTÖR ${sectorNum} · ${sign}${Math.abs(diff).toFixed(3)} sn`;
+    sectorPopup.className = `italic-bold ${diff <= 0 ? 'fast' : 'slow'}`;
+  }
+  sectorPopup.style.display = 'block';
+  sectorPopupTimer = 2.1;
+}
+
+function recordTrackBestIfBetter(trackId, lapTime) {
+  if (!isFinite(lapTime) || lapTime <= 3.0) return false;
+  if (!save.records || typeof save.records !== 'object') save.records = {};
+  const prev = save.records[trackId];
+  if (!prev || !isFinite(prev.bestTime) || lapTime < prev.bestTime) {
+    const fullGhost = [...currentLapGhostSamples, [
+      Number(lapTime.toFixed(2)),
+      Number(player.x.toFixed(2)),
+      Number((player.y || 0).toFixed(2)),
+      Number(player.z.toFixed(2)),
+      Number(player.yaw.toFixed(2)),
+      Number(player.lean.toFixed(2)),
+    ]];
+    save.records[trackId] = {
+      bestTime: Number(lapTime.toFixed(3)),
+      bikeId: save.activeBike,
+      bikeName: (player.baseSpec || player.bikeSpec).fullName,
+      sectors: [...currentLapSectors],
+      ghost: fullGhost.slice(0, 420),
+    };
+    saveGame();
+    if (currentGameMode === 'timetrial') {
+      setupGhostBikeForTrack(trackId);
+    }
+    return true;
+  }
+  return false;
+}
+
 function rebuildRacers(opts = {}) {
   const isMp = opts.mode === 'mp' && net.mode !== 'off' && net.lobby.players.length > 0;
   for (const r of allRacers) {
     scene.remove(r.model.group);
   }
+  clearGhostBike();
   aiRacers = [];
   remoteRacers = [];
   allRacers = [];
@@ -5155,7 +6077,12 @@ function rebuildRacers(opts = {}) {
           lastLap: null,
           finished: false,
           finishTime: null,
+          draftAmount: 0,
+          backfireTimer: 0,
+          wasThrottle: false,
+          skidAccum: 0,
         };
+        attachPlayerHeadlight(pModel);
         allRacers.push(player);
       } else {
         const rBike = getBikeById(lp.bikeId);
@@ -5210,73 +6137,77 @@ function rebuildRacers(opts = {}) {
     return;
   }
 
-  // Single-player: AI bikes picked from same category as track surface
+  // Single-player: AI bikes spawned in 'race' mode (open track in 'timetrial' & 'freeride'!)
+  const spawnAI = (gameState === STATE.MENU) ? (save.gameMode === 'race') : (currentGameMode === 'race');
   const aiFactors = [1.04, 1.0, 1.06, 0.96, 1.02];
   const desiredCat = (trackSurface === 'dirt' || trackSurface === 'downhill') ? 'arazi' : 'yol';
   let pool = BIKES.filter((b) => b.category === desiredCat && b.id !== save.activeBike);
   if (pool.length === 0) pool = BIKES.filter((b) => b.id !== save.activeBike);
 
-  for (let i = 0; i < AI_ROSTER.length; i++) {
-    const info = AI_ROSTER[i];
-    const slot = activeSlots[i];
-    const s = samples[slot.sample];
-    const aiBike = pool[Math.floor(Math.random() * pool.length)] || BIKES[0];
-    const model = createBike({
-      bikeId: aiBike.id,
-      primary: aiBike.livery.primary,
-      secondary: aiBike.livery.secondary,
-      rim: aiBike.livery.rim,
-      number: 10 + i * 17,
-      style: aiBike.style,
-      tagName: `${info.name} · ${aiBike.brand}`,
-    });
-    scene.add(model.group);
+  if (spawnAI) {
+    for (let i = 0; i < AI_ROSTER.length; i++) {
+      const info = AI_ROSTER[i];
+      const slot = activeSlots[i];
+      const s = samples[slot.sample];
+      const aiBike = pool[Math.floor(Math.random() * pool.length)] || BIKES[0];
+      const model = createBike({
+        bikeId: aiBike.id,
+        primary: aiBike.livery.primary,
+        secondary: aiBike.livery.secondary,
+        rim: aiBike.livery.rim,
+        number: 10 + i * 17,
+        style: aiBike.style,
+        tagName: `${info.name} · ${aiBike.brand}`,
+      });
+      scene.add(model.group);
 
-    const startX = s.p.x + s.n.x * slot.lat;
-    const startZ = s.p.z + s.n.z * slot.lat;
-    const startY = s.p.y || 0;
-    model.group.position.set(startX, startY, startZ);
-    model.group.rotation.y = s.yaw;
+      const startX = s.p.x + s.n.x * slot.lat;
+      const startZ = s.p.z + s.n.z * slot.lat;
+      const startY = s.p.y || 0;
+      model.group.position.set(startX, startY, startZ);
+      model.group.rotation.y = s.yaw;
 
-    const aiTopKmh = Math.min(baseSpec.cls.aiKmh, playerSpec.maxKmh * 1.04) * aiFactors[i];
-    const r = {
-      isPlayer: false,
-      isRemote: false,
-      name: info.name,
-      color: aiBike.livery.primary,
-      model,
-      x: startX,
-      y: startY,
-      z: startZ,
-      yaw: s.yaw,
-      pitch: 0,
-      speed: 0,
-      lean: 0,
-      suspY: 0,
-      suspV: 0,
-      sampleIdx: slot.sample,
-      sFloat: slot.sample,
-      sTotal: trackIsP2P ? slot.sample : (slot.sample - SAMPLES_N),
-      laneOffset: slot.lat,
-      laneTarget: slot.lat,
-      laneTimer: 1.5 + Math.random() * 2.5,
-      maxMs: aiTopKmh / 3.6,
-      skill: info.skill,
-      lap: 0,
-      checkpoint: false,
-      lapStartTime: 0,
-      bestLap: null,
-      lastLap: null,
-      finished: false,
-      finishTime: null,
-      offTrack: false,
-    };
-    aiRacers.push(r);
-    allRacers.push(r);
+      const aiTopKmh = Math.min(baseSpec.cls.aiKmh, playerSpec.maxKmh * 1.04) * aiFactors[i];
+      const r = {
+        isPlayer: false,
+        isRemote: false,
+        name: info.name,
+        color: aiBike.livery.primary,
+        model,
+        x: startX,
+        y: startY,
+        z: startZ,
+        yaw: s.yaw,
+        pitch: 0,
+        speed: 0,
+        lean: 0,
+        suspY: 0,
+        suspV: 0,
+        sampleIdx: slot.sample,
+        sFloat: slot.sample,
+        sTotal: trackIsP2P ? slot.sample : (slot.sample - SAMPLES_N),
+        laneOffset: slot.lat,
+        laneTarget: slot.lat,
+        laneTimer: 1.5 + Math.random() * 2.5,
+        lineBias: (i % 2 === 0 ? -1 : 1) * (0.8 + (i * 0.25)),
+        maxMs: aiTopKmh / 3.6,
+        skill: info.skill,
+        lap: 0,
+        checkpoint: false,
+        lapStartTime: 0,
+        bestLap: null,
+        lastLap: null,
+        finished: false,
+        finishTime: null,
+        offTrack: false,
+      };
+      aiRacers.push(r);
+      allRacers.push(r);
+    }
   }
 
-  // Player on slot 5
-  const pSlot = activeSlots[5];
+  // Player on slot 5 in race mode, or pole position center in Time Trial / Freeride!
+  const pSlot = spawnAI ? activeSlots[5] : { sample: activeSlots[0].sample, lat: 0 };
   const ps = samples[pSlot.sample];
   const pModel = createBike({
     bikeId: save.activeBike,
@@ -5351,8 +6282,14 @@ function rebuildRacers(opts = {}) {
     lastLap: null,
     finished: false,
     finishTime: null,
+    draftAmount: 0,
+    backfireTimer: 0,
+    wasThrottle: false,
+    skidAccum: 0,
   };
+  attachPlayerHeadlight(pModel);
   allRacers.push(player);
+  syncAllBikeLights();
 }
 
 function rebuildPreviewBike(bikeId, paintOverride = null) {
@@ -5381,6 +6318,7 @@ function rebuildPreviewBike(bikeId, paintOverride = null) {
   newModel.group.rotation.y = rotY;
   scene.add(newModel.group);
   player.model = newModel;
+  attachPlayerHeadlight(newModel);
 }
 
 /* =========================================================
@@ -5420,8 +6358,25 @@ function handleKey(e, isDown) {
   if (!isDown) return;
 
   if (k === 'c' && (gameState === STATE.RACING || gameState === STATE.COUNTDOWN)) {
-    cameraMode = (cameraMode + 1) % 2;
-    hudCamBadge.textContent = cameraMode === 0 ? 'KAM: TAKİP' : 'KAM: KOKPİT';
+    cameraMode = (cameraMode + 1) % CAMERA_LABELS.length;
+    hudCamBadge.textContent = CAMERA_LABELS[cameraMode];
+  }
+  if (k === 'n') {
+    const curIdx = WEATHER_ORDER.indexOf(currentWeatherId);
+    const nextW = WEATHER_ORDER[(curIdx + 1) % WEATHER_ORDER.length];
+    if (net.mode === 'off') {
+      save.weather = nextW;
+      saveGame();
+      applyWeather(nextW);
+      if (gameState === STATE.MENU) refreshMenuUI();
+      else showStatusFlash(`HAVA: ${WEATHERS[nextW].short}`, 1.2, true);
+    }
+  }
+  if (k === 'p' && net.mode === 'off' && (gameState === STATE.RACING || gameState === STATE.PAUSED)) {
+    togglePhotoMode();
+  }
+  if (k === 'f' && net.mode === 'off' && gameState === STATE.RACING && currentGameMode === 'freeride') {
+    finishPlayerRace();
   }
   if (k === 'b') {
     save.motionBlur = save.motionBlur === false;
@@ -5440,6 +6395,10 @@ function handleKey(e, isDown) {
     audio.toggleMute();
   }
   if (k === 'escape') {
+    if (photoModeActive) {
+      togglePhotoMode(false);
+      return;
+    }
     if (gameState === STATE.RACING) {
       if (net.mode !== 'off') {
         mpPaused = !mpPaused;
@@ -5525,7 +6484,7 @@ const net = {
   hostConn: null,   // client -> host DataConnection
   myPid: '',
   roomCode: '',
-  lobby: { players: [], track: 'asphalt', laps: 3 },
+  lobby: { players: [], track: 'asphalt', laps: 3, weather: 'day' },
   sendAccum: 0,
   snapAccum: 0,
   latestStates: new Map(), // host collects pid -> state
@@ -5632,6 +6591,11 @@ function renderMpLobby() {
     mpLapChoices.querySelectorAll('.chip-btn').forEach((b) => {
       b.classList.toggle('selected', Number(b.dataset.laps) === net.lobby.laps);
     });
+    if (mpWeatherChoices) {
+      mpWeatherChoices.querySelectorAll('.chip-btn').forEach((b) => {
+        b.classList.toggle('selected', b.dataset.weather === (net.lobby.weather || 'day'));
+      });
+    }
   }
 }
 
@@ -5649,7 +6613,7 @@ function leaveMultiplayer(silent = false) {
   net.hostConn = null;
   net.myPid = '';
   net.roomCode = '';
-  net.lobby = { players: [], track: save.track, laps: save.laps };
+  net.lobby = { players: [], track: save.track, laps: save.laps, weather: save.weather || 'day' };
   net.latestStates.clear();
   mpPaused = false;
   if (!silent) setMpStatus('');
@@ -5712,6 +6676,7 @@ function hostCreateRoom(attempts = 0) {
       players: [{ pid: id, name: hello.name, bikeId: hello.bikeId, paint: hello.paint, pi: hello.pi, clsC: hello.clsC, slot: 0 }],
       track: save.track,
       laps: save.laps,
+      weather: save.weather || 'day',
     };
     setMpStatus('Oda hazır! Kodu arkadaşlarınla paylaş.');
     renderMpLobby();
@@ -5747,7 +6712,7 @@ function hostCreateRoom(attempts = 0) {
         if (existingIdx >= 0) net.lobby.players[existingIdx] = entry;
         else net.lobby.players.push(entry);
         reassignLobbySlots();
-        broadcastFromHost({ t: 'lobby', players: net.lobby.players, track: net.lobby.track, laps: net.lobby.laps });
+        broadcastFromHost({ t: 'lobby', players: net.lobby.players, track: net.lobby.track, laps: net.lobby.laps, weather: net.lobby.weather || 'day' });
         renderMpLobby();
       } else if (msg.t === 'st') {
         const stObj = { ...msg, pid: conn.peer };
@@ -5768,7 +6733,7 @@ function hostCreateRoom(attempts = 0) {
         allRacers = allRacers.filter((x) => x !== rr);
       }
       if (gameState === STATE.MENU) {
-        broadcastFromHost({ t: 'lobby', players: net.lobby.players, track: net.lobby.track, laps: net.lobby.laps });
+        broadcastFromHost({ t: 'lobby', players: net.lobby.players, track: net.lobby.track, laps: net.lobby.laps, weather: net.lobby.weather || 'day' });
         renderMpLobby();
       }
     });
@@ -5832,10 +6797,11 @@ function clientJoinRoom() {
           players: Array.isArray(msg.players) ? msg.players : [],
           track: msg.track || 'asphalt',
           laps: Number(msg.laps) || 3,
+          weather: msg.weather || 'day',
         };
         renderMpLobby();
       } else if (msg.t === 'start') {
-        startRace({ mode: 'mp', track: msg.track || 'asphalt', laps: Number(msg.laps) || 3 });
+        startRace({ mode: 'mp', track: msg.track || 'asphalt', laps: Number(msg.laps) || 3, weather: msg.weather || 'day' });
       } else if (msg.t === 'snap') {
         applySnapshot(msg.s);
       }
@@ -5979,9 +6945,35 @@ function refreshMenuUI() {
   trackChoices.querySelectorAll('.chip-btn').forEach((b) => {
     b.classList.toggle('selected', b.dataset.track === save.track);
   });
+  if (modeChoices) {
+    modeChoices.querySelectorAll('.chip-btn').forEach((b) => {
+      b.classList.toggle('selected', b.dataset.mode === (save.gameMode || 'race'));
+    });
+  }
+  if (weatherChoices) {
+    weatherChoices.querySelectorAll('.chip-btn').forEach((b) => {
+      b.classList.toggle('selected', b.dataset.weather === (save.weather || 'day'));
+    });
+  }
   const selMeta = TRACKS[save.track] || TRACKS.asphalt;
   if (menuLapBox) {
-    menuLapBox.classList.toggle('p2p-locked', Boolean(selMeta.p2p));
+    menuLapBox.classList.toggle('p2p-locked', Boolean(selMeta.p2p) || save.gameMode === 'freeride');
+    const p2pNote = menuLapBox.querySelector('.p2p-note');
+    if (p2pNote) {
+      p2pNote.textContent = save.gameMode === 'freeride' ? 'Serbest Sürüş (Sınırsız)' : 'Zirve → Vadi (Tek İniş)';
+    }
+  }
+  if (trackRecordInfo) {
+    const rec = save.records && save.records[save.track];
+    trackRecordInfo.textContent = (rec && isFinite(rec.bestTime))
+      ? `🏆 Pist Rekoru: ${formatTime(rec.bestTime)} (${rec.bikeName || ''})`
+      : '🏆 Pist Rekoru: Henüz kırılmadı';
+  }
+  const startBtnSpan = document.querySelector('#btnStartRace > span');
+  if (startBtnSpan) {
+    startBtnSpan.textContent = save.gameMode === 'timetrial'
+      ? 'ZAMANA KARŞI BAŞLA'
+      : (save.gameMode === 'freeride' ? 'SERBEST SÜRÜŞE BAŞLA' : 'YARIŞA BAŞLA');
   }
   if (trackHint) {
     if (save.track === 'dirt') {
@@ -6033,6 +7025,31 @@ function buildMenuUI() {
       lapChoices.querySelectorAll('.chip-btn').forEach((b) => b.classList.toggle('selected', b === btn));
     });
   });
+
+  if (modeChoices) {
+    modeChoices.querySelectorAll('.chip-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        audio.unlock();
+        save.gameMode = MODES[btn.dataset.mode] ? btn.dataset.mode : 'race';
+        saveGame();
+        rebuildRacers();
+        refreshMenuUI();
+      });
+    });
+  }
+
+  if (weatherChoices) {
+    weatherChoices.querySelectorAll('.chip-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        audio.unlock();
+        const wid = WEATHERS[btn.dataset.weather] ? btn.dataset.weather : 'day';
+        save.weather = wid;
+        saveGame();
+        applyWeather(wid);
+        refreshMenuUI();
+      });
+    });
+  }
 
   dealerTabs.querySelectorAll('.dealer-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -6087,15 +7104,25 @@ function buildMenuUI() {
     btn.addEventListener('click', () => {
       if (net.mode !== 'host') return;
       net.lobby.laps = Number(btn.dataset.laps);
-      broadcastFromHost({ t: 'lobby', players: net.lobby.players, track: net.lobby.track, laps: net.lobby.laps });
+      broadcastFromHost({ t: 'lobby', players: net.lobby.players, track: net.lobby.track, laps: net.lobby.laps, weather: net.lobby.weather || 'day' });
       renderMpLobby();
     });
   });
+  if (mpWeatherChoices) {
+    mpWeatherChoices.querySelectorAll('.chip-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (net.mode !== 'host') return;
+        net.lobby.weather = WEATHERS[btn.dataset.weather] ? btn.dataset.weather : 'day';
+        broadcastFromHost({ t: 'lobby', players: net.lobby.players, track: net.lobby.track, laps: net.lobby.laps, weather: net.lobby.weather });
+        renderMpLobby();
+      });
+    });
+  }
   document.getElementById('btnMpStart').addEventListener('click', () => {
     if (net.mode !== 'host') return;
     audio.unlock();
-    broadcastFromHost({ t: 'start', track: net.lobby.track, laps: net.lobby.laps });
-    startRace({ mode: 'mp', track: net.lobby.track, laps: net.lobby.laps });
+    broadcastFromHost({ t: 'start', track: net.lobby.track, laps: net.lobby.laps, weather: net.lobby.weather || 'day' });
+    startRace({ mode: 'mp', track: net.lobby.track, laps: net.lobby.laps, weather: net.lobby.weather || 'day' });
   });
   mpName.addEventListener('input', () => {
     const v = mpName.value.trim().slice(0, 16);
@@ -6272,12 +7299,112 @@ function buildDealerUI() {
   });
 }
 
+function drawGarageDyno() {
+  if (!dynoCanvas) return;
+  const ctx = dynoCanvas.getContext('2d');
+  const w = dynoCanvas.width;
+  const h = dynoCanvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const entry = save.garage[save.activeBike];
+  if (!entry) return;
+  const spec = computeSpec(save.activeBike, entry);
+  const peakHp = spec.hp;
+  const peakNitroHp = peakHp * (1 + (spec.nitroBoost - 1) * 0.85);
+  if (dynoPeakTxt) {
+    dynoPeakTxt.textContent = `${Math.round(peakHp)} BG (Nitro: ${Math.round(peakNitroHp)} BG) · ${Math.round(spec.maxKmh)} km/s`;
+  }
+
+  const padL = 34, padR = 14, padT = 14, padB = 22;
+  const gw = w - padL - padR;
+  const gh = h - padT - padB;
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const gy = padT + (i / 4) * gh;
+    ctx.beginPath();
+    ctx.moveTo(padL, gy);
+    ctx.lineTo(w - padR, gy);
+    ctx.stroke();
+  }
+
+  const maxY = Math.max(40, peakNitroHp * 1.12);
+  const evalHp = (u, mul = 1) => {
+    if (spec.electric) {
+      const torqueCurve = u < 0.42 ? (0.72 + u * 0.66) : (1.0 - (u - 0.42) * 0.36);
+      return peakHp * mul * clamp(u * 1.55 * torqueCurve, 0.08, 1.02);
+    }
+    const rise = Math.pow(clamp(u / 0.86, 0, 1.12), 1.32);
+    const drop = u > 0.88 ? (1 - (u - 0.88) * 1.45) : 1.0;
+    return peakHp * mul * clamp(0.12 + 0.88 * rise * drop, 0.08, 1.04);
+  };
+
+  // Torque curve (cyan)
+  ctx.beginPath();
+  for (let i = 0; i <= 40; i++) {
+    const u = i / 40;
+    const hpU = evalHp(u, 1);
+    const tqNorm = spec.electric ? (u < 0.45 ? 0.94 : 0.94 - (u - 0.45) * 0.55) : (0.52 + Math.sin(clamp(u * 1.15, 0, 1) * Math.PI) * 0.46);
+    const px = padL + u * gw;
+    const py = padT + gh - clamp(tqNorm * (peakHp / maxY) * 0.92, 0.05, 0.96) * gh;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.strokeStyle = '#00d4ff';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Nitro HP curve (dashed gold)
+  ctx.save();
+  ctx.setLineDash([5, 4]);
+  ctx.beginPath();
+  const nMul = peakNitroHp / Math.max(1, peakHp);
+  for (let i = 0; i <= 40; i++) {
+    const u = i / 40;
+    const val = evalHp(u, nMul);
+    const px = padL + u * gw;
+    const py = padT + gh - clamp(val / maxY, 0.03, 0.98) * gh;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.strokeStyle = '#ffd166';
+  ctx.lineWidth = 1.8;
+  ctx.stroke();
+  ctx.restore();
+
+  // Natural HP curve (accent orange)
+  ctx.beginPath();
+  for (let i = 0; i <= 40; i++) {
+    const u = i / 40;
+    const val = evalHp(u, 1);
+    const px = padL + u * gw;
+    const py = padT + gh - clamp(val / maxY, 0.03, 0.98) * gh;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.strokeStyle = '#ff5722';
+  ctx.lineWidth = 2.6;
+  ctx.stroke();
+
+  ctx.fillStyle = '#9aa6b8';
+  ctx.font = 'bold 10px "Segoe UI", sans-serif';
+  ctx.fillText('DEVİR / HIZ →', padL + 4, h - 6);
+  ctx.fillStyle = '#ff6a33';
+  ctx.fillText('● BG', w - 128, h - 6);
+  ctx.fillStyle = '#00d4ff';
+  ctx.fillText('● TORK', w - 88, h - 6);
+  ctx.fillStyle = '#ffd166';
+  ctx.fillText('● NİTRO', w - 44, h - 6);
+}
+
 function refreshGarageHeader() {
   refreshCreditsUI();
   const entry = save.garage[save.activeBike];
   const spec = computeSpec(save.activeBike, entry);
   garageBikeName.textContent = spec.fullName;
   setPiBadgeEl(garagePiBadge, spec);
+  drawGarageDyno();
   if (player) {
     player.bikeSpec = spec;
     player.color = entry.paint.primary;
@@ -6444,15 +7571,30 @@ function startRace(opts = {}) {
   audio.unlock();
   const isMp = opts.mode === 'mp' && net.mode !== 'off';
   const targetTrack = opts.track && TRACKS[opts.track] ? opts.track : save.track;
+  const targetWeather = opts.weather && WEATHERS[opts.weather] ? opts.weather : (save.weather || 'day');
+  currentGameMode = isMp ? 'race' : (MODES[save.gameMode] ? save.gameMode : 'race');
   raceLaps = Number(opts.laps) || save.laps;
   mpPaused = false;
+  photoModeActive = false;
+  if (photoHud) photoHud.style.display = 'none';
 
   if (currentTrackId !== targetTrack) {
     buildTrack(targetTrack);
   }
+  applyWeather(targetWeather);
+  clearSkidMarks();
   rebuildRacers({ mode: isMp ? 'mp' : 'sp' });
+  setupGhostBikeForTrack(currentTrackId);
+  currentLapGhostSamples = [];
+  ghostSampleAccum = 0;
+  currentLapSectors = [null, null];
+  sectorPopupTimer = 0;
+  if (sectorPopup) sectorPopup.style.display = 'none';
+  if (draftHud) draftHud.style.display = 'none';
+  if (freerideBar) freerideBar.style.display = (!isMp && currentGameMode === 'freeride') ? 'flex' : 'none';
+
   raceTime = 0;
-  countdownTimer = 3.2;
+  countdownTimer = currentGameMode === 'freeride' ? 1.3 : 3.2;
   lastCountdownShown = '';
   rewardAwarded = false;
   landingShakeTimer = 0;
@@ -6467,10 +7609,10 @@ function startRace(opts = {}) {
   if (stuntHud) stuntHud.style.display = trackAllowsStunts ? 'inline-flex' : 'none';
   if (hudBottomLeft) {
     hudBottomLeft.innerHTML = trackAllowsStunts
-      ? `<kbd>Space</kbd> Tek Teker · <kbd>Q+S</kbd> Stoppie/Endo · <kbd>W+S</kbd> Patinaj · <kbd>Space/Q/E</kbd> Hava Akrobasi · <kbd>B</kbd> Blur · <kbd>C</kbd> Kamera`
-      : `<kbd>Space</kbd> Tek Teker (<kbd>+E</kbd> Ayakta) · <kbd>Q+S</kbd> Stoppie/Endo · <kbd>W+S</kbd> Lastik Yakma · <kbd>B</kbd> Blur · <kbd>C</kbd> Kamera · <kbd>R</kbd> Pist'e Dön`;
+      ? `<kbd>Space</kbd> Tek Teker · <kbd>Q+S</kbd> Stoppie/Endo · <kbd>W+S</kbd> Patinaj · <kbd>Space/Q/E</kbd> Akrobasi · <kbd>N</kbd> Hava · <kbd>C</kbd> Kamera · <kbd>P</kbd> Foto`
+      : `<kbd>Space</kbd> Tek Teker (<kbd>+E</kbd> Ayakta) · <kbd>Q+S</kbd> Stoppie/Endo · <kbd>W+S</kbd> Patinaj · <kbd>N</kbd> Hava · <kbd>C</kbd> Kamera · <kbd>P</kbd> Foto`;
   }
-  if (hudLapLbl) hudLapLbl.textContent = trackIsP2P ? 'İniş' : 'Tur';
+  if (hudLapLbl) hudLapLbl.textContent = trackIsP2P ? 'İniş' : (currentGameMode === 'freeride' ? 'Serbest' : 'Tur');
   if (hudCurTimeLbl) hudCurTimeLbl.textContent = trackIsP2P ? 'İniş Süresi' : 'Tur Süresi';
   if (hudBestTimeLbl) hudBestTimeLbl.textContent = trackIsP2P ? 'İrtifa' : 'En İyi Tur';
   if (hudLastTimeLbl) hudLastTimeLbl.textContent = trackIsP2P ? 'Zemin' : 'Son Tur';
@@ -6484,11 +7626,34 @@ function startRace(opts = {}) {
   pauseScreen.classList.add('hidden');
   resultsScreen.classList.add('hidden');
   hud.classList.add('active');
-  hudCamBadge.textContent = cameraMode === 0 ? 'KAM: TAKİP' : 'KAM: KOKPİT';
+  hudCamBadge.textContent = CAMERA_LABELS[cameraMode] || 'KAM: TAKİP';
   updateBlurBadge();
   setPiBadgeEl(hudPiBadge, player.baseSpec || player.bikeSpec);
   setGantryLights(0);
   snapChaseCamera();
+}
+
+function togglePhotoMode(forceState) {
+  if (net.mode !== 'off') return;
+  const next = typeof forceState === 'boolean' ? forceState : !photoModeActive;
+  photoModeActive = next;
+  if (photoModeActive) {
+    pauseScreen.classList.add('hidden');
+    hud.classList.remove('active');
+    if (freerideBar) freerideBar.style.display = 'none';
+    if (groundStuntHud) groundStuntHud.style.display = 'none';
+    if (draftHud) draftHud.style.display = 'none';
+    if (photoHud) photoHud.style.display = 'flex';
+    photoYaw = (player ? player.yaw : 0) + 2.35;
+    photoPitch = 0.22;
+    photoDist = 4.6;
+    audio.updateEngine(0, 0, false, false);
+  } else {
+    if (photoHud) photoHud.style.display = 'none';
+    hud.classList.add('active');
+    if (currentGameMode === 'freeride' && freerideBar) freerideBar.style.display = 'flex';
+    if (gameState === STATE.PAUSED) pauseScreen.classList.remove('hidden');
+  }
 }
 
 function pauseGame() {
@@ -6510,6 +7675,8 @@ function resumeGame() {
 function goToMenu() {
   gameState = STATE.MENU;
   mpPaused = false;
+  photoModeActive = false;
+  clearGhostBike();
   pauseScreen.classList.add('hidden');
   resultsScreen.classList.add('hidden');
   hud.classList.remove('active');
@@ -6518,13 +7685,19 @@ function goToMenu() {
   if (stuntPopup) stuntPopup.style.display = 'none';
   if (groundStuntHud) groundStuntHud.style.display = 'none';
   if (airControlsHint) airControlsHint.style.display = 'none';
+  if (draftHud) draftHud.style.display = 'none';
+  if (sectorPopup) sectorPopup.style.display = 'none';
+  if (freerideBar) freerideBar.style.display = 'none';
+  if (photoHud) photoHud.style.display = 'none';
   stuntPopupTimer = 0;
+  sectorPopupTimer = 0;
   blurStrengthSmooth = 0;
   blurTurnSmooth = 0;
   fxOverlay.className = '';
   audio.updateEngine(0, 0, false, false);
   setGantryLights(0);
   if (currentTrackId !== save.track) buildTrack(save.track);
+  applyWeather(save.weather || 'day');
   rebuildRacers();
   showScreen('menu');
 }
@@ -6556,6 +7729,10 @@ function renderStandingsTable() {
 
 function finishPlayerRace() {
   gameState = STATE.FINISHED;
+  photoModeActive = false;
+  if (photoHud) photoHud.style.display = 'none';
+  if (freerideBar) freerideBar.style.display = 'none';
+  if (draftHud) draftHud.style.display = 'none';
   player.finished = true;
   player.finishTime = raceTime;
   audio.beep(784, 0.22, 0.25);
@@ -6566,17 +7743,28 @@ function finishPlayerRace() {
 
   if (!rewardAwarded) {
     rewardAwarded = true;
-    const basePos = REWARDS.pos[Math.min(rank - 1, REWARDS.pos.length - 1)] || 2000;
-    const lapMul = trackIsP2P ? 0.9 : (REWARDS.lapMul[raceLaps] || 1);
     const clsMul = (player.baseSpec || player.bikeSpec).cls.mul;
-    const raceCR = Math.round(basePos * lapMul * clsMul);
-    const stuntPts = trackAllowsStunts ? Math.round(player.totalStuntScore || 0) : 0;
+    let raceCR = 0;
+    if (currentGameMode === 'freeride') {
+      const kmDriven = (player.distTraveled || 0) / 1000;
+      raceCR = Math.round(clamp(kmDriven * 2600 * clsMul, 500, 35000));
+    } else if (currentGameMode === 'timetrial') {
+      const lapMul = trackIsP2P ? 0.9 : (REWARDS.lapMul[raceLaps] || 1);
+      raceCR = Math.round(8500 * lapMul * clsMul);
+    } else {
+      const basePos = REWARDS.pos[Math.min(rank - 1, REWARDS.pos.length - 1)] || 2000;
+      const lapMul = trackIsP2P ? 0.9 : (REWARDS.lapMul[raceLaps] || 1);
+      raceCR = Math.round(basePos * lapMul * clsMul);
+    }
+    const stuntPts = Math.round(player.totalStuntScore || 0);
     const stuntBonusCR = Math.round(stuntPts * 0.5);
-    const earned = raceCR + stuntBonusCR;
+    const recBonusCR = player.setNewRecord ? 3500 : 0;
+    const earned = raceCR + stuntBonusCR + recBonusCR;
     save.credits += earned;
     saveGame();
-    const stuntText = stuntBonusCR > 0 ? ` (Akrobasi Bonusu: +${formatCR(stuntBonusCR)})` : '';
-    resReward.textContent = `Ödül: +${formatCR(earned)}${stuntText} · Yeni Bakiye: ${formatCR(save.credits)}`;
+    const stuntText = stuntBonusCR > 0 ? ` · Akrobasi: +${formatCR(stuntBonusCR)}` : '';
+    const recText = recBonusCR > 0 ? ` · Yeni Rekor: +${formatCR(recBonusCR)} 🏆` : '';
+    resReward.textContent = `Ödül: +${formatCR(earned)}${stuntText}${recText} · Yeni Bakiye: ${formatCR(save.credits)}`;
   }
 
   resTotalTime.textContent = formatTime(player.finishTime);
@@ -6600,14 +7788,119 @@ document.getElementById('btnRestartPause').addEventListener('click', startRace);
 document.getElementById('btnMenuPause').addEventListener('click', goToMenu);
 document.getElementById('btnRaceAgain').addEventListener('click', startRace);
 document.getElementById('btnMenuResults').addEventListener('click', goToMenu);
+document.getElementById('btnPhotoPause').addEventListener('click', () => togglePhotoMode(true));
+document.getElementById('btnPhotoExit').addEventListener('click', () => togglePhotoMode(false));
+document.getElementById('btnFinishFreeride').addEventListener('click', () => {
+  if (gameState === STATE.RACING && currentGameMode === 'freeride') finishPlayerRace();
+});
+document.getElementById('btnPhotoShot').addEventListener('click', () => {
+  try {
+    renderer.setRenderTarget(null);
+    renderer.render(scene, camera);
+    const url = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `apex-moto-${currentTrackId}-${Date.now()}.png`;
+    a.click();
+    audio.beep(980, 0.10, 0.2);
+  } catch (_) {}
+});
+if (hudWeatherBadge) {
+  hudWeatherBadge.style.pointerEvents = 'auto';
+  hudWeatherBadge.style.cursor = 'pointer';
+  hudWeatherBadge.title = 'Hava ve Zamanı Değiştir (N)';
+  hudWeatherBadge.addEventListener('click', () => {
+    if (net.mode !== 'off') return;
+    const curIdx = WEATHER_ORDER.indexOf(currentWeatherId);
+    const nextW = WEATHER_ORDER[(curIdx + 1) % WEATHER_ORDER.length];
+    save.weather = nextW;
+    saveGame();
+    applyWeather(nextW);
+  });
+}
+
+// Photo Mode mouse orbit & wheel zoom
+canvas.addEventListener('mousedown', (e) => {
+  if (!photoModeActive) return;
+  photoDragging = true;
+  photoLastX = e.clientX;
+  photoLastY = e.clientY;
+});
+window.addEventListener('mousemove', (e) => {
+  if (!photoModeActive || !photoDragging) return;
+  const dx = e.clientX - photoLastX;
+  const dy = e.clientY - photoLastY;
+  photoLastX = e.clientX;
+  photoLastY = e.clientY;
+  photoYaw -= dx * 0.0075;
+  photoPitch = clamp(photoPitch + dy * 0.006, -0.12, 1.25);
+});
+window.addEventListener('mouseup', () => { photoDragging = false; });
+canvas.addEventListener('wheel', (e) => {
+  if (!photoModeActive) return;
+  e.preventDefault();
+  photoDist = clamp(photoDist + Math.sign(e.deltaY) * 0.45, 2.2, 15.0);
+}, { passive: false });
 
 /* =========================================================
    12. PHYSICS, AI & COLLISIONS
    ========================================================= */
 function updateLapTracking(r, prevIdx, newIdx) {
+  if (r.isPlayer && gameState === STATE.RACING) {
+    const lapElapsed = Math.max(0, raceTime - (r.lapStartTime || 0));
+    ghostSampleAccum += 0.016;
+    if (ghostSampleAccum >= 0.125 && currentLapGhostSamples.length < 415) {
+      ghostSampleAccum = 0;
+      currentLapGhostSamples.push([
+        Number(lapElapsed.toFixed(2)),
+        Number(r.x.toFixed(2)),
+        Number((r.y || 0).toFixed(2)),
+        Number(r.z.toFixed(2)),
+        Number(r.yaw.toFixed(2)),
+        Number(r.lean.toFixed(2)),
+      ]);
+    }
+    updateGhostVisual(lapElapsed);
+
+    // Live Sector 1 (33%) & Sector 2 (66%) split delta popups
+    const prog = trackIsP2P
+      ? clamp((newIdx - P2P_START_IDX) / (P2P_FINISH_IDX - P2P_START_IDX), 0, 1)
+      : clamp((r.sTotal - r.lap * SAMPLES_N) / SAMPLES_N, 0, 1);
+    const refRec = save.records && save.records[currentTrackId];
+    const refSectors = (refRec && Array.isArray(refRec.sectors)) ? refRec.sectors : [null, null];
+    if (currentLapSectors[0] == null && prog >= 0.333 && prog < 0.55 && lapElapsed > 2.0) {
+      currentLapSectors[0] = Number(lapElapsed.toFixed(3));
+      triggerSectorPopup(1, currentLapSectors[0], refSectors[0]);
+    } else if (currentLapSectors[1] == null && prog >= 0.666 && prog < 0.90 && lapElapsed > 4.0) {
+      currentLapSectors[1] = Number(lapElapsed.toFixed(3));
+      triggerSectorPopup(2, currentLapSectors[1], refSectors[1]);
+    }
+  }
+
   if (trackIsP2P) {
     r.sTotal = newIdx;
     if (!r.finished && newIdx >= P2P_FINISH_IDX) {
+      if (r.isPlayer && currentGameMode === 'freeride') {
+        // Freeride on P2P: record descent time & loop smoothly back to summit start!
+        const descTime = Math.max(0, raceTime - (r.lapStartTime || 0));
+        r.lastLap = descTime;
+        if (r.bestLap == null || descTime < r.bestLap) r.bestLap = descTime;
+        const isRec = recordTrackBestIfBetter(currentTrackId, descTime);
+        if (isRec) r.setNewRecord = true;
+        r.lapStartTime = raceTime;
+        currentLapGhostSamples = [];
+        currentLapSectors = [null, null];
+        const sTop = samples[P2P_START_IDX];
+        r.x = sTop.p.x;
+        r.y = sTop.p.y || 0;
+        r.z = sTop.p.z;
+        r.yaw = sTop.yaw;
+        r.sampleIdx = P2P_START_IDX;
+        r.sTotal = P2P_START_IDX;
+        showStatusFlash(isRec ? 'YENİ İNİŞ REKORU! 🏆 · ZİRVEYE DÖNÜLDÜ' : 'İNİŞ TAMAM · ZİRVEYE DÖNÜLDÜ', 2.0, true);
+        audio.beep(880, 0.18, 0.22);
+        return;
+      }
       r.finished = true;
       r.finishTime = raceTime;
       r.lastLap = raceTime;
@@ -6615,6 +7908,9 @@ function updateLapTracking(r, prevIdx, newIdx) {
         r.bestLap = raceTime;
       }
       if (r.isPlayer) {
+        if (recordTrackBestIfBetter(currentTrackId, raceTime)) {
+          r.setNewRecord = true;
+        }
         finishPlayerRace();
       }
     }
@@ -6636,22 +7932,33 @@ function updateLapTracking(r, prevIdx, newIdx) {
   if (prevIdx > SAMPLES_N * 0.75 && newIdx < SAMPLES_N * 0.25 && r.sTotal > 0 && r.checkpoint) {
     const lapTime = raceTime - r.lapStartTime;
     r.lastLap = lapTime;
+    let beatTrackRecord = false;
     if (r.bestLap == null || lapTime < r.bestLap) {
       r.bestLap = lapTime;
+    }
+    if (r.isPlayer) {
+      beatTrackRecord = recordTrackBestIfBetter(currentTrackId, lapTime);
+      if (beatTrackRecord) r.setNewRecord = true;
+      currentLapGhostSamples = [];
+      currentLapSectors = [null, null];
     }
     r.lapStartTime = raceTime;
     r.lap += 1;
     r.checkpoint = false;
 
-    if (r.lap >= raceLaps && !r.finished) {
+    if (currentGameMode !== 'freeride' && r.lap >= raceLaps && !r.finished) {
       r.finished = true;
       r.finishTime = raceTime;
       if (r.isPlayer) {
         finishPlayerRace();
       }
     } else if (r.isPlayer) {
-      audio.beep(660, 0.16, 0.2);
-      if (r.lap === raceLaps - 1) {
+      audio.beep(beatTrackRecord ? 988 : 660, 0.18, 0.22);
+      if (beatTrackRecord) {
+        showStatusFlash(`YENİ PİST REKORU! 🏆 ${formatTime(lapTime)}`, 2.4, true);
+      } else if (currentGameMode === 'freeride') {
+        showStatusFlash(`TUR ${r.lap} · ${formatTime(lapTime)}`, 1.6, true);
+      } else if (r.lap === raceLaps - 1) {
         showStatusFlash('SON TUR!', 2.0, true);
       } else {
         showStatusFlash(`TUR ${r.lap + 1}/${raceLaps}`, 1.6, true);
@@ -6681,6 +7988,39 @@ function updatePlayerPhysics(dt) {
   const wantsFrontLift = !player.airborne && wantsWheelieKey && !kQ && player.gStunt.wipeoutTimer <= 0;
   const wantsRearLift = !player.airborne && kQ && (kDown || player.speed > 7.5) && player.gStunt.wipeoutTimer <= 0;
 
+  // Aerodynamic Slipstream (Hava Koridoru) behind opponents + Weather Wet-Surface Grip
+  const weatherGrip = clamp(
+    (WEATHERS[currentWeatherId]?.gripMul || 1.0) + (currentWeatherId === 'rain' ? (spec.tiresLevel || 0) * 0.026 : 0),
+    0.84,
+    1.02
+  );
+  let targetDraft = 0;
+  if (!player.airborne && !player.offTrack && player.speed > 17.0 && allRacers.length > 1) {
+    const pfx = Math.sin(player.yaw);
+    const pfz = Math.cos(player.yaw);
+    for (const other of allRacers) {
+      if (other === player || other.finished) continue;
+      const dx = other.x - player.x;
+      const dz = other.z - player.z;
+      const dist = Math.hypot(dx, dz);
+      if (dist > 3.0 && dist < 26.0) {
+        const fwdDot = (dx * pfx + dz * pfz) / dist;
+        if (fwdDot > 0.925) {
+          const strength = clamp(1.0 - (dist - 3.0) / 23.0, 0.15, 1.0);
+          if (strength > targetDraft) targetDraft = strength;
+        }
+      }
+    }
+  }
+  player.draftAmount = lerp(player.draftAmount || 0, targetDraft, clamp(dt * (targetDraft > (player.draftAmount || 0) ? 3.2 : 4.5), 0, 1));
+  const inSlipstream = player.draftAmount > 0.22;
+  if (inSlipstream) {
+    player.nitro = Math.min(100, player.nitro + 3.6 * player.draftAmount * dt);
+    if (Math.random() < 0.45) spawnWindStreak(player.x, player.y || 0, player.z, player.yaw);
+  } else if ((player.nitroActive || player.speed > 62) && Math.random() < 0.30) {
+    spawnWindStreak(player.x, player.y || 0, player.z, player.yaw);
+  }
+
   // Nitro logic
   const wantsNitro = kNitro && player.nitro > 1 && kUp && !player.offTrack && !isBurnout;
   player.nitroActive = wantsNitro;
@@ -6690,12 +8030,13 @@ function updatePlayerPhysics(dt) {
     player.nitro = Math.min(100, player.nitro + spec.nitroRegen * dt);
   }
 
+  const draftTopMul = 1.0 + (player.draftAmount || 0) * 0.075;
   const maxMs = player.offTrack
     ? (90 / 3.6)
-    : maxMsBase * (player.nitroActive ? spec.nitroBoost : 1.0);
+    : maxMsBase * draftTopMul * (player.nitroActive ? spec.nitroBoost : 1.0);
 
-  // Longitudinal acceleration (modulated during Burnout, Stoppie roll, and Endo hold)
-  const accelBoost = player.nitroActive ? (1 + (spec.nitroBoost - 1) * 1.57) : 1.0;
+  // Longitudinal acceleration (modulated during Burnout, Stoppie roll, Endo hold & Slipstream)
+  const accelBoost = (player.nitroActive ? (1 + (spec.nitroBoost - 1) * 1.57) : 1.0) * (1.0 + (player.draftAmount || 0) * 0.11);
   if (!player.airborne) {
     if (isBurnout) {
       const targetCreep = (kLeft || kRight) ? 2.4 : 0.6;
@@ -6710,18 +8051,19 @@ function updatePlayerPhysics(dt) {
       }
       if (kDown) {
         const stoppieBrakeMul = (wantsRearLift && player.speed > 8.5) ? 0.48 : 1.0;
-        player.speed -= spec.brake * stoppieBrakeMul * dt;
+        player.speed -= spec.brake * weatherGrip * stoppieBrakeMul * dt;
       } else if (wantsRearLift && player.speed > 7.5) {
-        player.speed -= spec.brake * 0.34 * dt;
+        player.speed -= spec.brake * weatherGrip * 0.34 * dt;
       }
     }
   }
 
-  // Aerodynamic drag + strong off-track rolling resistance (+ slight wheelie aero drag)
+  // Aerodynamic drag + strong off-track rolling resistance (- slipstream aero relief!)
   const wheelieAero = (!player.airborne && (player.groundPitch || 0) > 0.35) ? 0.06 * (player.groundPitch || 0) : 0;
+  const aeroMul = 1.0 - (player.draftAmount || 0) * 0.32;
   const dragCoeff = player.airborne
     ? 0.05
-    : ((player.offTrack ? (1.35 * spec.offTrackDragMul) : 0.0028 * player.speed) + wheelieAero);
+    : ((player.offTrack ? (1.35 * spec.offTrackDragMul) : 0.0028 * aeroMul * player.speed) + wheelieAero);
   player.speed -= player.speed * dragCoeff * dt;
 
   if (player.speed > maxMs && !player.airborne) {
@@ -6744,7 +8086,7 @@ function updatePlayerPhysics(dt) {
     groundSteerMul = 0.55;
   }
   const airSteerMul = player.airborne ? 0.3 : groundSteerMul;
-  const steerRate = spec.handling * lowSpeedGain * highSpeedDamp * airSteerMul;
+  const steerRate = spec.handling * weatherGrip * lowSpeedGain * highSpeedDamp * airSteerMul;
   let yawDelta = -player.steerSmooth * steerRate * dt;
 
   // Endo Nose-Pivot (180° swing around locked front wheel at low speed) & Burnout Donut spin!
@@ -7297,11 +8639,24 @@ function updatePlayerPhysics(dt) {
     : Math.atan(gInfo.slope * headingDot);
   player.pitch = lerp(player.pitch || 0, clamp(targetPitch, -0.55, 0.55), clamp(dt * 10, 0, 1));
 
-  // Automatic 6-speed gearbox & RPM derived from speed
+  // Automatic 6-speed gearbox, Gearshift Rev-Match & Exhaust Backfire Pops!
   const kmh = player.speed * 3.6;
   const maxKmhDisplay = spec.maxKmh * 1.15;
   const gearStep = maxKmhDisplay / 6;
+  const prevGear = player.gear || 1;
   const newGear = clamp(Math.floor(kmh / gearStep) + 1, 1, 6);
+  if (!spec.electric && !isBurnout) {
+    if (newGear > prevGear && (player.rpm || 0) > 0.72) {
+      player.backfireTimer = 0.14;
+      audio.backfire(0.85 + (spec.exhaustLevel || 0) * 0.15);
+    } else if (player.wasThrottle && !kUp && (player.rpm || 0) > 0.76 && kmh > 75) {
+      player.backfireTimer = 0.12;
+      audio.backfire(0.75 + (spec.exhaustLevel || 0) * 0.15);
+    }
+  }
+  player.wasThrottle = Boolean(kUp);
+  if ((player.backfireTimer || 0) > 0) player.backfireTimer = Math.max(0, player.backfireTimer - dt);
+
   player.gear = newGear;
   const gearMin = (newGear - 1) * gearStep;
   const inGear = clamp((kmh - gearMin) / gearStep, 0, 1);
@@ -7314,9 +8669,26 @@ function updatePlayerPhysics(dt) {
     player.rpm = clamp(0.16 + inGear * 0.80 + (player.nitroActive ? 0.08 : 0), 0.14, 1.0);
   }
 
-  // Dust particles (off-track, or dirt/downhill surface above 8 m/s)
-  if (!player.airborne && ((player.offTrack && player.speed > 6 && Math.random() < 0.7) || ((trackSurface === 'dirt' || trackSurface === 'downhill') && player.speed > 8 && Math.random() < 0.28))) {
-    spawnDust(player.x, player.z, player.y);
+  // Persistent 3D Tire Skidmarks + Rain Water Spray + Dirt Roost
+  let skidAudioLevel = 0;
+  if (!player.airborne) {
+    const isOffSurf = trackSurface === 'dirt' || trackSurface === 'downhill';
+    const hardBrakeSkid = kDown && player.speed > 13.5 && !player.offTrack;
+    const stoppieSkid = (player.groundPitch || 0) < -0.18 && player.speed > 3.5;
+    if (isBurnout || hardBrakeSkid || stoppieSkid) {
+      skidAudioLevel = isBurnout ? 0.95 : (stoppieSkid ? 0.70 : 0.45);
+      player.skidAccum = (player.skidAccum || 0) + Math.max(stepDist, isBurnout ? 4.5 * dt : 0);
+      if (player.skidAccum >= 0.42) {
+        player.skidAccum = 0;
+        const contactOff = stoppieSkid ? 0.70 : -0.72;
+        spawnSkidMark(player.x + fx * contactOff, player.y || 0, player.z + fz * contactOff, player.yaw, isOffSurf);
+      }
+    }
+    if (currentWeatherId === 'rain' && player.speed > 7 && Math.random() < 0.55) {
+      spawnDust(player.x - fx * 0.75, player.z - fz * 0.75, player.y, false, true);
+    } else if ((player.offTrack && player.speed > 6 && Math.random() < 0.7) || (isOffSurf && player.speed > 8 && Math.random() < 0.28)) {
+      spawnDust(player.x - fx * 0.65, player.z - fz * 0.65, player.y);
+    }
   }
 
   // Visual updates (true contact-patch pivot for Wheelie & Stoppie/Endo + independent wheel spin!)
@@ -7350,45 +8722,78 @@ function updatePlayerPhysics(dt) {
     player.model.frontWheel.rotation.x += baseWheelRate * dt;
     player.model.rearWheel.rotation.x += baseWheelRate * dt;
   }
-  player.model.brakeLightMat.emissiveIntensity = kDown ? 2.6 : 0.35;
-  player.model.flameMat.opacity = player.nitroActive ? (0.65 + Math.random() * 0.35) : 0;
+  const tailRunInt = isHeadlightWeather() ? 0.95 : 0.35;
+  player.model.brakeLightMat.emissiveIntensity = kDown ? 3.1 : tailRunInt;
+  const isBackfire = (player.backfireTimer || 0) > 0 && !player.nitroActive;
+  player.model.flameMat.color.set(isBackfire ? '#ff9a1f' : '#00e5ff');
+  player.model.flameMat.opacity = player.nitroActive
+    ? (0.68 + Math.random() * 0.32)
+    : (isBackfire ? (0.55 + Math.random() * 0.35) : 0);
   for (const fl of player.model.exhaustFlames) {
-    fl.scale.set(1, 0.8 + Math.random() * 0.65, 1);
+    const flLen = isBackfire ? (0.45 + Math.random() * 0.45) : (0.8 + Math.random() * 0.65);
+    fl.scale.set(1, flLen, 1);
   }
 
   // Lap & progress
   updateLapTracking(player, prevIdx, newIdx);
 
-  // Engine audio (triangle wave whine for electric bikes)
-  audio.updateEngine(player.rpm, kUp ? 1 : 0, player.nitroActive, true, spec.exhaustLevel, spec.electric);
+  // Multi-harmonic engine + tire screech + speed wind rush audio
+  audio.updateEngine(player.rpm, kUp ? 1 : 0, player.nitroActive, true, spec.exhaustLevel, spec.electric, spec.bikeId, skidAudioLevel, kmh, inSlipstream);
 }
 
 function updateAIRacer(r, dt) {
   const prevIdx = r.sampleIdx;
-
-  // Drift lane target within trail width
-  r.laneTimer -= dt;
-  if (r.laneTimer <= 0) {
-    r.laneTimer = 2.5 + Math.random() * 3.5;
-    r.laneTarget = (Math.random() - 0.5) * Math.min(10.0, TRACK_HALF_WIDTH * 1.35);
-  }
-  r.laneOffset = lerp(r.laneOffset, r.laneTarget, dt * 0.7);
+  const maxSafeLane = Math.max(1.8, TRACK_HALF_WIDTH - 1.35);
 
   const curIdx = trackIsP2P ? clamp(Math.floor(r.sFloat), 0, SAMPLES_N - 1) : (Math.floor(r.sFloat) % SAMPLES_N);
+  const apexLookIdx = trackIsP2P ? Math.min(SAMPLES_N - 1, curIdx + 24) : ((curIdx + 28) % SAMPLES_N);
   const lookIdx = trackIsP2P ? Math.min(SAMPLES_N - 1, curIdx + 32) : ((curIdx + 40) % SAMPLES_N);
+  const signedApexCurv = samples[apexLookIdx].curv;
   const lookCurv = Math.abs(samples[lookIdx].curv);
   const curCurv = Math.abs(samples[curIdx].curv);
   const maxCurv = Math.max(lookCurv, curCurv);
+
+  // Intelligent Racing-Line Apex Seeking + Dynamic Overtaking Maneuvers!
+  r.laneTimer -= dt;
+  if (r.laneTimer <= 0) {
+    r.laneTimer = 1.8 + Math.random() * 2.4;
+    r.lineBias = (Math.random() - 0.5) * Math.min(5.0, maxSafeLane * 0.75);
+  }
+  // Cut toward inside apex in curves (curv > 0 means right turn, inside apex is +n or -n matching outerSide = -sign(curv))
+  const apexTarget = Math.abs(signedApexCurv) > 0.09
+    ? clamp(Math.sign(signedApexCurv) * maxSafeLane * 0.78, -maxSafeLane, maxSafeLane)
+    : (r.lineBias || 0);
+
+  let overtakeShift = 0;
+  for (const other of allRacers) {
+    if (other === r || other.finished) continue;
+    const dsAhead = other.sTotal - r.sTotal;
+    if (dsAhead > 0.5 && dsAhead < 11) {
+      const otherLat = other.isPlayer ? getLateralOffset(other.x, other.z, other.sampleIdx) : (other.laneOffset || 0);
+      if (Math.abs(otherLat - r.laneOffset) < 1.8) {
+        overtakeShift = (otherLat > 0 ? -2.4 : 2.4);
+        break;
+      }
+    }
+  }
+  r.laneTarget = clamp(apexTarget + overtakeShift, -maxSafeLane, maxSafeLane);
+  r.laneOffset = lerp(r.laneOffset, r.laneTarget, clamp(dt * 1.65, 0, 1));
+
+  const wetFactor = currentWeatherId === 'rain' ? 0.94 : 1.0;
   const curvFactor = clamp(1.0 - maxCurv * 0.88, 0.44, 1.0);
 
   const gapSamples = player.sTotal - r.sTotal;
   const rubber = clamp(gapSamples * 0.00055, -0.09, 0.11);
-  let targetSpeed = r.maxMs * r.skill * curvFactor * (1.0 + rubber);
+  let targetSpeed = r.maxMs * r.skill * curvFactor * wetFactor * (1.0 + rubber);
   if (trackIsP2P && r.finished) targetSpeed = 0;
 
+  const isBraking = targetSpeed < r.speed - 1.6;
   const accel = targetSpeed > r.speed ? 24 : 30;
   r.speed = lerp(r.speed, targetSpeed, clamp((accel / 60) * dt * 2.2, 0, 1));
   if (!r.finished && r.speed < 8) r.speed = Math.min(targetSpeed, r.speed + 20 * dt);
+  if (r.model && r.model.brakeLightMat) {
+    r.model.brakeLightMat.emissiveIntensity = isBraking ? 2.7 : (isHeadlightWeather() ? 0.95 : 0.38);
+  }
 
   const samplesPerMeter = SAMPLES_N / trackLength;
   if (trackIsP2P) {
@@ -7455,7 +8860,9 @@ function updateAIRacer(r, dt) {
   const targetLean = clamp(s.curv * clamp(r.speed / 30, 0, 1) * 1.15, -0.72, 0.72);
   r.lean = lerp(r.lean, targetLean, clamp(dt * 6, 0, 1));
 
-  if ((trackSurface === 'dirt' || trackSurface === 'downhill') && r.speed > 8 && Math.random() < 0.16) {
+  if (currentWeatherId === 'rain' && r.speed > 8 && Math.random() < 0.28) {
+    spawnDust(r.x, r.z, r.y, false, true);
+  } else if ((trackSurface === 'dirt' || trackSurface === 'downhill') && r.speed > 8 && Math.random() < 0.16) {
     spawnDust(r.x, r.z, r.y);
   }
 
@@ -7600,6 +9007,25 @@ function updateCamera(dt) {
   if (!player) return;
   const pyBase = player.y || 0;
 
+  if (photoModeActive) {
+    if (keys.left) photoYaw += 1.65 * dt;
+    if (keys.right) photoYaw -= 1.65 * dt;
+    if (keys.up) photoDist = clamp(photoDist - 4.0 * dt, 2.2, 15.0);
+    if (keys.down) photoDist = clamp(photoDist + 4.0 * dt, 2.2, 15.0);
+    const cp = Math.cos(photoPitch);
+    const cx = player.x + Math.sin(photoYaw) * cp * photoDist;
+    const cz = player.z + Math.cos(photoYaw) * cp * photoDist;
+    const cy = Math.max((player.y || 0) + 0.35, pyBase + 1.05 + Math.sin(photoPitch) * photoDist);
+    camera.position.set(cx, cy, cz);
+    camera.lookAt(player.x, pyBase + 0.95 + (player.sprungHeave || 0), player.z);
+    camera.fov = 50;
+    camera.updateProjectionMatrix();
+    dirLight.position.set(player.x + dirLightOffset.x, pyBase + dirLightOffset.y, player.z + dirLightOffset.z);
+    dirLight.target.position.set(player.x, pyBase, player.z);
+    dirLight.target.updateMatrixWorld();
+    return;
+  }
+
   if (gameState === STATE.MENU) {
     updatePreviewSuspension(dt);
     menuOrbitAngle += dt * 0.35;
@@ -7617,7 +9043,7 @@ function updateCamera(dt) {
     camera.lookAt(player.x - rightX * 1.45, pyBase + 1.05, player.z - rightZ * 1.45);
     camera.fov = 50;
     camera.updateProjectionMatrix();
-    dirLight.position.set(player.x + 65, pyBase + 110, player.z - 55);
+    dirLight.position.set(player.x + dirLightOffset.x, pyBase + dirLightOffset.y, player.z + dirLightOffset.z);
     dirLight.target.position.set(player.x, pyBase, player.z);
     dirLight.target.updateMatrixWorld();
     return;
@@ -7625,6 +9051,8 @@ function updateCamera(dt) {
 
   const fx = Math.sin(player.yaw);
   const fz = Math.cos(player.yaw);
+  const rightX = -fz;
+  const rightZ = fx;
   const speedRatio = clamp(player.speed / 82, 0, 1.2);
   const landShake = (landingShakeTimer > 0 || (player.suspBottomTimer || 0) > 0) ? 0.25 : 0;
   const roughChatter = (!player.airborne && (player.curRough || 0) > 0.25 && player.speed > 5)
@@ -7634,12 +9062,13 @@ function updateCamera(dt) {
   const sx = (Math.random() - 0.5) * shakeAmt;
   const sy = (Math.random() - 0.5) * shakeAmt;
   const heaveCam = player.sprungHeave || 0;
+  const lookSlopeY = trackIsP2P ? clamp((samples[player.sampleIdx]?.slope || 0) * 8.5, -3.2, 2.0) : 0;
 
   if (cameraMode === 0) {
+    // Classic Forza Chase
     const airPull = player.airborne ? 1.8 : 0;
     const dist = 7.4 + speedRatio * 2.4 + (player.nitroActive ? 1.1 : 0) + airPull;
     const height = pyBase + 3.55 + speedRatio * 0.4 + (player.airborne ? 0.45 : 0) + heaveCam * 0.38;
-    const lookSlopeY = trackIsP2P ? clamp((samples[player.sampleIdx]?.slope || 0) * 8.5, -3.2, 2.0) : 0;
     desiredCamPos.set(player.x - fx * dist + sx, height + sy, player.z - fz * dist);
     desiredLook.set(player.x + fx * 11.5, pyBase + 1.35 + heaveCam * 0.45 + lookSlopeY, player.z + fz * 11.5);
 
@@ -7650,11 +9079,25 @@ function updateCamera(dt) {
     const targetFov = 60 + speedRatio * 14 + (player.nitroActive ? 11 : 0) + (player.airborne ? 6 : 0);
     camera.fov = lerp(camera.fov, targetFov, clamp(dt * 5.0, 0, 1));
     camera.updateProjectionMatrix();
-  } else {
+  } else if (cameraMode === 1) {
+    // Close Low MotoGP Action Chase (leans dynamically into apex!)
+    const dist = 4.65 + speedRatio * 1.35 + (player.nitroActive ? 0.75 : 0);
+    const leanSide = -Math.sin(player.lean) * 1.15;
+    const height = pyBase + 2.05 + speedRatio * 0.25 + heaveCam * 0.5;
+    desiredCamPos.set(player.x - fx * dist + rightX * leanSide + sx, height + sy, player.z - fz * dist + rightZ * leanSide);
+    desiredLook.set(player.x + fx * 14.0, pyBase + 1.15 + heaveCam * 0.5 + lookSlopeY, player.z + fz * 14.0);
+
+    camera.position.lerp(desiredCamPos, clamp(dt * 11.5, 0, 1));
+    camLookTarget.lerp(desiredLook, clamp(dt * 14.0, 0, 1));
+    camera.lookAt(camLookTarget);
+
+    const targetFov = 64 + speedRatio * 16 + (player.nitroActive ? 12 : 0);
+    camera.fov = lerp(camera.fov, targetFov, clamp(dt * 6.0, 0, 1));
+    camera.updateProjectionMatrix();
+  } else if (cameraMode === 2) {
+    // First-Person Helmet / Cockpit Camera
     const fwdOff = 0.56;
     const upOff = pyBase + 1.62 + heaveCam * 0.92;
-    const rightX = -fz;
-    const rightZ = fx;
     const leanOff = -Math.sin(player.lean) * 0.34;
     const pitchLookY = -(player.sprungPitch || 0) * 14 + (trackIsP2P ? (samples[player.sampleIdx]?.slope || 0) * 20 : 0);
     camera.position.set(
@@ -7668,9 +9111,21 @@ function updateCamera(dt) {
     const targetFov = 68 + speedRatio * 12 + (player.nitroActive ? 9 : 0);
     camera.fov = lerp(camera.fov, targetFov, clamp(dt * 6.0, 0, 1));
     camera.updateProjectionMatrix();
+  } else {
+    // Broadcast Helicam / Side Action Sweep
+    const sweep = Math.sin(raceTime * 0.55) * 0.85 + 0.72;
+    const ang = player.yaw + sweep;
+    const rad = 8.2 + speedRatio * 2.2;
+    desiredCamPos.set(player.x - Math.sin(ang) * rad, pyBase + 3.8 + Math.cos(raceTime * 0.4) * 0.9, player.z - Math.cos(ang) * rad);
+    desiredLook.set(player.x + fx * 2.2, pyBase + 1.15, player.z + fz * 2.2);
+    camera.position.lerp(desiredCamPos, clamp(dt * 6.5, 0, 1));
+    camLookTarget.lerp(desiredLook, clamp(dt * 11.0, 0, 1));
+    camera.lookAt(camLookTarget);
+    camera.fov = lerp(camera.fov, 54 + speedRatio * 8, clamp(dt * 4.0, 0, 1));
+    camera.updateProjectionMatrix();
   }
 
-  dirLight.position.set(player.x + 65, pyBase + 110, player.z - 55);
+  dirLight.position.set(player.x + dirLightOffset.x, pyBase + dirLightOffset.y, player.z + dirLightOffset.z);
   dirLight.target.position.set(player.x, pyBase, player.z);
   dirLight.target.updateMatrixWorld();
 }
@@ -7826,6 +9281,17 @@ function drawMinimap() {
     ctx.stroke();
   }
 
+  // Ghost bike holographic dot on minimap
+  if (ghostBikeModel && ghostBikeModel.group && ghostBikeModel.group.visible) {
+    ctx.beginPath();
+    ctx.arc(mapX(ghostBikeModel.group.position.x), mapY(ghostBikeModel.group.position.z), 7.5, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(0, 240, 255, 0.72)';
+    ctx.fill();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+  }
+
   // AI & remote player dots
   for (const r of [...aiRacers, ...remoteRacers]) {
     ctx.beginPath();
@@ -7852,7 +9318,9 @@ function drawMinimap() {
 
 function updateHUD() {
   if (!player) return;
-  if (trackIsP2P) {
+  if (!trackIsP2P && currentGameMode === 'freeride') {
+    hudLap.innerHTML = `${player.lap + 1}<small> · ∞</small>`;
+  } else if (trackIsP2P) {
     const pct = clamp(Math.round(((player.sampleIdx - P2P_START_IDX) / (P2P_FINISH_IDX - P2P_START_IDX)) * 100), 0, 100);
     hudLap.innerHTML = `${pct}<small>%</small>`;
   } else {
@@ -7966,6 +9434,22 @@ function updateHUD() {
     }
   }
 
+  if (draftHud) {
+    const showDraft = gameState === STATE.RACING && !photoModeActive && (player.draftAmount || 0) > 0.22;
+    draftHud.style.display = showDraft ? 'block' : 'none';
+    if (showDraft) {
+      const pctD = Math.round(clamp(player.draftAmount, 0, 1) * 100);
+      draftHud.textContent = `HAVA KORİDORU ⚡ %${pctD} (+NİTRO & HIZ)`;
+    }
+  }
+  if (sectorPopup) {
+    sectorPopup.style.display = (sectorPopupTimer > 0 && !photoModeActive) ? 'block' : 'none';
+  }
+  if (freerideInfo && currentGameMode === 'freeride') {
+    const kmD = ((player.distTraveled || 0) / 1000).toFixed(2);
+    freerideInfo.innerHTML = `SERBEST SÜRÜŞ · <strong>${kmD} km</strong> · <kbd>N</kbd> Hava · <kbd>P</kbd> Foto`;
+  }
+
   // Edge effects
   fxOverlay.classList.toggle('nitro', player.nitroActive && gameState === STATE.RACING);
   fxOverlay.classList.toggle('offtrack', player.offTrack && gameState === STATE.RACING);
@@ -8008,9 +9492,22 @@ function animate(now) {
   if (stuntPopupTimer > 0) {
     stuntPopupTimer = Math.max(0, stuntPopupTimer - dt);
   }
+  if (sectorPopupTimer > 0) {
+    sectorPopupTimer = Math.max(0, sectorPopupTimer - dt);
+  }
   if (landingShakeTimer > 0) {
     landingShakeTimer = Math.max(0, landingShakeTimer - dt);
   }
+
+  if (photoModeActive) {
+    updateCamera(dt);
+    renderer.setRenderTarget(null);
+    renderer.render(scene, camera);
+    return;
+  }
+
+  updateRain(dt);
+  updateWindStreaks(dt);
 
   if (gameState === STATE.COUNTDOWN) {
     countdownTimer -= dt;
@@ -8148,6 +9645,7 @@ function animate(now) {
 
 // Initialize
 buildTrack(save.track);
+applyWeather(save.weather || 'day');
 buildMenuUI();
 rebuildRacers();
 updateCamera(0.016);
