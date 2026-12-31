@@ -8,8 +8,12 @@ Forza tarzı, tarayıcıda çalışan 3D motosiklet yarış oyunu.
   - **Arazi Motokros (MX):** 5 büyük asimetrik FMX rampası + 2 kicker rampa + whoops — **akrobasi hareketleri ve kombo sistemi sadece bu pistte aktiftir**.
   - **Orman Downhill MTB:** Zirveden vadiye (`118 m → 0 m`) çam ormanı dağ inişi, kök geçişleri ve North Shore ahşap köprü dropları.
   - **Kanyon Downhill MTB:** Zirveden vadiye (`146 m → 0 m`) dik kızıl kanyon sırtı, kaya bahçeleri (rock garden) ve ahşap uçurum dropları.
+- **Tek Teker, Stoppie, Endo & Lastik Yakma (Tüm Pistlerde):**
+  - **Tek Teker (Wheelie):** `Space` (veya `Ctrl`) + `W` ile gerçek arka teker temas noktası etrafında denge, `+E` ile **Ayakta Tek Teker**, `50°+` açıda kuyruk sürtme kıvılcımları (**Kıvılcımlı Tek Teker**), `S` ile arka fren dengeleme ve yüksek güçlü motorlarda doğal **Power Wheelie**.
+  - **Stoppie & Endo Pivot:** Hızlı giderken `Q + S` (veya `Q`) ile ön teker üzerinde uzun mesafe **Stoppie**; düşük hızda/dururken `Q + S` ile **Endo** ve `A / D` ile ön teker etrafında **180° Endo Dönüş (Pivot)**.
+  - **Lastik Yakma & 360° Donut:** Düşük hızda `W + S` basılı tutarak ön tekeri kilitleyip dumanlı **Lastik Yakma (Burnout)**, `A / D` ile **360° Donut**. Tüm zemin hareketleri canlı denge çubuğu gösterir ve ekstra **Nitro** doldurur.
 - **Gerçek 3D Çift Akslı Süspansiyon:** Ön çatal ve arka amortisör yay-sönümleyici fiziği; fren dalışı (brake dive), gaz/Nitro çökmesi (squat), kök/kaya bahçesi titreşimi, sert inişlerde dibe vurma (`DİBE VURDU!`), canlı HUD süspansiyon göstergesi ve Garaj'da **Süspansiyonu Test Et** önizlemesi.
-- **MX Akrobasi Sistemi:** Sadece **Arazi Motokros (MX)** pistinde havada ters/ön takla, 360° dönüş, Moto Whip, Superman ve Eller Serbest hareketleriyle kombo puanı, Nitro yenileme ve yarış sonu CR bonusu.
+- **MX Hava Akrobasisi:** Sadece **Arazi Motokros (MX)** pistinde havada ters/ön takla, 360° dönüş, Moto Whip, Superman ve Eller Serbest hareketleriyle kombo puanı, Nitro yenileme ve yarış sonu CR bonusu.
 - **Motion Blur:** Hız, viraj, Nitro ve uçuşa göre ölçeklenen WebGL post-processing hareket bulanıklığı (`B` ile aç/kapat).
 - **Garaj & Modifikasyon:** 7 performans kategorisi, ince ayar kaydırıcıları, renk/jant/numara özelleştirme, PI sınıfları (D/C/B/A/S/X).
 - **Prosedürel 3D modeller:** Blender Python (`tools/bike_generator.py`) ile üretilip GLB olarak `models.js` içine paketlendi.
@@ -18,11 +22,12 @@ Forza tarzı, tarayıcıda çalışan 3D motosiklet yarış oyunu.
 | Tuş | İşlev |
 | --- | --- |
 | `W` / `↑` | Gaz |
-| `S` / `↓` | Fren / (MX'te Havada) Ters Takla |
-| `A` `D` / `←` `→` | Yön / (MX'te Havada) 360° Dönüş & Whip |
-| `Q` | (MX'te Havada) Ön Takla |
-| `Space` | (MX'te Havada) Superman |
-| `E` | (MX'te Havada) Eller Serbest |
+| `S` / `↓` | Fren / Tek Teker Dengeleme / (MX'te Havada) Ters Takla |
+| `A` `D` / `←` `→` | Yön / Endo Pivot & Donut / (MX'te Havada) 360° & Whip |
+| `Space` (veya `Ctrl`) | (Yerde) Tek Teker / (MX'te Havada) Superman |
+| `Space` + `E` | (Yerde) Ayakta Tek Teker / `E` (MX'te Havada) Eller Serbest |
+| `Q` + `S` (veya hızda `Q`) | (Yerde) Stoppie (hızlı) & Endo (yavaş) / `Q` (MX'te Havada) Ön Takla |
+| `W` + `S` (düşük hızda) | Lastik Yakma (Burnout) & `A`/`D` ile 360° Donut |
 | `Shift` | Nitro |
 | `C` | Kamera (Takip / Kokpit) |
 | `B` | Motion Blur aç / kapat |

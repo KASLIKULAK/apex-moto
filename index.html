@@ -1644,6 +1644,86 @@
     text-transform: uppercase;
     min-height: 10px;
   }
+
+  /* Live Ground Stunt (Wheelie / Stoppie / Endo / Burnout) Balance HUD */
+  #groundStuntHud {
+    position: fixed;
+    bottom: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 25;
+    pointer-events: none;
+    display: none;
+    min-width: 268px;
+    padding: 8px 16px 9px;
+    border-radius: 10px;
+    background: rgba(10, 14, 22, 0.84);
+    border: 1px solid rgba(46, 229, 157, 0.50);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    text-align: center;
+  }
+  #groundStuntHud.danger {
+    border-color: #ff3b3b;
+    box-shadow: 0 0 18px rgba(255, 59, 59, 0.45);
+  }
+  #groundStuntHud.scrape {
+    border-color: #ffb703;
+    box-shadow: 0 0 18px rgba(255, 183, 3, 0.42);
+  }
+  .gs-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 5px;
+  }
+  .gs-title {
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    color: #ffd166;
+    text-transform: uppercase;
+  }
+  #groundStuntHud.danger .gs-title {
+    color: #ff5c5c;
+  }
+  .gs-metrics {
+    font-size: 13px;
+    font-weight: 800;
+    color: #e9f1fb;
+    font-variant-numeric: tabular-nums;
+  }
+  .gs-bar-track {
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.10);
+    position: relative;
+    overflow: hidden;
+  }
+  .gs-bar-sweet {
+    position: absolute;
+    left: 58%;
+    width: 26%;
+    top: 0;
+    bottom: 0;
+    background: rgba(46, 229, 157, 0.28);
+    border-left: 1px solid rgba(46, 229, 157, 0.7);
+    border-right: 1px solid rgba(255, 183, 3, 0.8);
+  }
+  .gs-bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #00d4ff 0%, #2ee59d 62%, #ffb703 84%, #ff3b3b 100%);
+    transition: width 0.04s linear;
+  }
+  .gs-sub {
+    margin-top: 4px;
+    font-size: 10px;
+    color: #9fb0c6;
+    letter-spacing: 0.04em;
+  }
 </style>
 </head>
 <body>
@@ -1712,14 +1792,15 @@
   <div class="menu-footer">
     <div class="controls-strip">
       <span class="ctrl-item"><kbd>W</kbd>/<kbd>↑</kbd> Gaz</span>
-      <span class="ctrl-item"><kbd>S</kbd>/<kbd>↓</kbd> Fren / Ters Takla</span>
-      <span class="ctrl-item"><kbd>A</kbd><kbd>D</kbd>/<kbd>←</kbd><kbd>→</kbd> Yön / 360</span>
+      <span class="ctrl-item"><kbd>S</kbd>/<kbd>↓</kbd> Fren</span>
+      <span class="ctrl-item"><kbd>A</kbd><kbd>D</kbd>/<kbd>←</kbd><kbd>→</kbd> Yön</span>
+      <span class="ctrl-item"><kbd>Space</kbd> Tek Teker (<kbd>+E</kbd> Ayakta)</span>
+      <span class="ctrl-item"><kbd>Q</kbd>+<kbd>S</kbd> Stoppie / Endo</span>
+      <span class="ctrl-item"><kbd>W</kbd>+<kbd>S</kbd> Lastik Yakma</span>
       <span class="ctrl-item"><kbd>Shift</kbd> Nitro</span>
-      <span class="ctrl-item"><kbd>Space</kbd>/<kbd>Q</kbd>/<kbd>E</kbd> Akrobasi (MX)</span>
       <span class="ctrl-item"><kbd>C</kbd> Kamera</span>
       <span class="ctrl-item"><kbd>B</kbd> Blur</span>
       <span class="ctrl-item"><kbd>R</kbd> Pist'e Dön</span>
-      <span class="ctrl-item"><kbd>M</kbd> Ses</span>
       <span class="ctrl-item"><kbd>Esc</kbd> Duraklat</span>
     </div>
   </div>
@@ -1958,6 +2039,17 @@
 <div id="countdownText" class="italic-bold"></div>
 <div id="statusBanner" class="italic-bold"></div>
 <div id="stuntPopup" class="italic-bold"></div>
+<div id="groundStuntHud">
+  <div class="gs-head">
+    <span id="gsTitle" class="gs-title italic-bold">TEK TEKER</span>
+    <span id="gsMetrics" class="gs-metrics">0° · 0 m</span>
+  </div>
+  <div class="gs-bar-track">
+    <div class="gs-bar-sweet"></div>
+    <div id="gsBarFill" class="gs-bar-fill"></div>
+  </div>
+  <div id="gsSub" class="gs-sub">+NİTRO DOLUYOR · S ile dengele</div>
+</div>
 <div id="airControlsHint"><kbd>S</kbd> Ters Takla · <kbd>Q</kbd> Ön Takla · <kbd>A/D</kbd> 360/Whip · <kbd>Space</kbd> Superman · <kbd>E</kbd> Eller Serbest</div>
 
 <!-- PAUSE MENU -->
@@ -2176,6 +2268,11 @@ const hudSoundBadge = document.getElementById('hudSoundBadge');
 const stuntHud = document.getElementById('stuntHud');
 const hudStuntPts = document.getElementById('hudStuntPts');
 const stuntPopup = document.getElementById('stuntPopup');
+const groundStuntHud = document.getElementById('groundStuntHud');
+const gsTitle = document.getElementById('gsTitle');
+const gsMetrics = document.getElementById('gsMetrics');
+const gsBarFill = document.getElementById('gsBarFill');
+const gsSub = document.getElementById('gsSub');
 const airControlsHint = document.getElementById('airControlsHint');
 const hudBottomLeft = document.getElementById('hudBottomLeft');
 const suspHud = document.getElementById('suspHud');
@@ -4335,6 +4432,8 @@ function createBikeFromTemplate(opts = {}) {
     sprungGroup,
     frontWheel,
     rearWheel,
+    frontContactZ: frontWheel.position.z || 0.72,
+    rearContactZ: rearWheel.position.z || -0.72,
     paintMat,
     secondaryMat,
     accentSuitMat,
@@ -4684,6 +4783,8 @@ function createBike(opts = {}) {
     sprungGroup,
     frontWheel,
     rearWheel,
+    frontContactZ: frontWheel.position.z || 0.86,
+    rearContactZ: rearWheel.position.z || -0.82,
     paintMat,
     secondaryMat,
     accentSuitMat,
@@ -4694,27 +4795,102 @@ function createBike(opts = {}) {
   };
 }
 
-// Create dust particle pool for off-track riding
+// Create dust / tire-smoke particle pool
 const dustParticles = [];
 const dustGeo = new THREE.SphereGeometry(0.28, 6, 6);
-const dustMat = new THREE.MeshBasicMaterial({ color: '#c4b183', transparent: true, opacity: 0.55 });
-for (let i = 0; i < 36; i++) {
-  const m = new THREE.Mesh(dustGeo, dustMat);
+const dustMatDirt = new THREE.MeshBasicMaterial({ color: '#c4b183', transparent: true, opacity: 0.55 });
+const dustMatSmoke = new THREE.MeshBasicMaterial({ color: '#eef3fa', transparent: true, opacity: 0.62 });
+for (let i = 0; i < 48; i++) {
+  const m = new THREE.Mesh(dustGeo, dustMatDirt);
   m.visible = false;
   scene.add(m);
-  dustParticles.push({ mesh: m, life: 0, vx: 0, vy: 0, vz: 0 });
+  dustParticles.push({ mesh: m, life: 0, maxLife: 0.55, vx: 0, vy: 0, vz: 0, smoke: false });
 }
 let dustCursor = 0;
-function spawnDust(x, z, y = 0) {
+function spawnDust(x, z, y = 0, isSmoke = false) {
   const p = dustParticles[dustCursor];
   dustCursor = (dustCursor + 1) % dustParticles.length;
-  p.mesh.position.set(x + (Math.random() - 0.5) * 0.6, y + 0.2, z + (Math.random() - 0.5) * 0.6);
-  p.vx = (Math.random() - 0.5) * 2.4;
-  p.vy = 1.2 + Math.random() * 2.2;
-  p.vz = (Math.random() - 0.5) * 2.4;
-  p.life = 0.55;
-  p.mesh.scale.setScalar(0.7);
+  p.smoke = Boolean(isSmoke);
+  p.mesh.material = isSmoke ? dustMatSmoke : dustMatDirt;
+  p.mesh.position.set(x + (Math.random() - 0.5) * 0.55, y + 0.18, z + (Math.random() - 0.5) * 0.55);
+  p.vx = (Math.random() - 0.5) * (isSmoke ? 3.0 : 2.4);
+  p.vy = (isSmoke ? 1.5 : 1.2) + Math.random() * 2.2;
+  p.vz = (Math.random() - 0.5) * (isSmoke ? 3.0 : 2.4);
+  p.maxLife = isSmoke ? 0.72 : 0.55;
+  p.life = p.maxLife;
+  p.mesh.scale.setScalar(isSmoke ? 0.85 : 0.7);
   p.mesh.visible = true;
+}
+
+// Tail-scrape spark particle pool (12 o'clock wheelie scrape & loop-out)
+const sparkParticles = [];
+const sparkGeo = new THREE.BoxGeometry(0.055, 0.055, 0.24);
+const sparkMat = new THREE.MeshBasicMaterial({ color: '#ffbe0b' });
+for (let i = 0; i < 32; i++) {
+  const sm = new THREE.Mesh(sparkGeo, sparkMat);
+  sm.visible = false;
+  scene.add(sm);
+  sparkParticles.push({ mesh: sm, life: 0, vx: 0, vy: 0, vz: 0 });
+}
+let sparkCursor = 0;
+function spawnSpark(x, y, z, backVx, backVz) {
+  const sp = sparkParticles[sparkCursor];
+  sparkCursor = (sparkCursor + 1) % sparkParticles.length;
+  sp.mesh.position.set(x + (Math.random() - 0.5) * 0.22, y + 0.06, z + (Math.random() - 0.5) * 0.22);
+  sp.vx = backVx + (Math.random() - 0.5) * 4.2;
+  sp.vy = 1.4 + Math.random() * 3.4;
+  sp.vz = backVz + (Math.random() - 0.5) * 4.2;
+  sp.life = 0.26 + Math.random() * 0.16;
+  sp.mesh.rotation.y = Math.atan2(sp.vx, sp.vz);
+  sp.mesh.visible = true;
+}
+function updateSparks(dt) {
+  for (const sp of sparkParticles) {
+    if (sp.life <= 0) continue;
+    sp.life -= dt;
+    if (sp.life <= 0) {
+      sp.mesh.visible = false;
+      continue;
+    }
+    sp.vy -= GRAV * 0.9 * dt;
+    sp.mesh.position.x += sp.vx * dt;
+    sp.mesh.position.y += sp.vy * dt;
+    sp.mesh.position.z += sp.vz * dt;
+  }
+}
+
+function createEmptyGroundStunt() {
+  return {
+    mode: 'none', // 'none' | 'wheelie' | 'stoppie' | 'endo' | 'burnout'
+    dist: 0,
+    time: 0,
+    maxDeg: 0,
+    endoYawAccum: 0,
+    donutYawAccum: 0,
+    scraping: false,
+    standing: false,
+    dangerRatio: 0,
+    wipeoutTimer: 0,
+  };
+}
+
+function applyGroundPitchPivot(model, groundPitch) {
+  if (!model || !model.leanPivot) return;
+  const gp = groundPitch || 0;
+  if (Math.abs(gp) <= 0.002) {
+    model.leanPivot.position.set(0, 0, 0);
+    return;
+  }
+  if (gp > 0) {
+    // Wheelie: pivot around rear tire ground contact point (0, 0, zR < 0)
+    const zR = model.rearContactZ != null ? model.rearContactZ : -0.72;
+    model.leanPivot.position.set(0, -zR * Math.sin(gp), zR * (1 - Math.cos(gp)));
+  } else {
+    // Stoppie / Endo: pivot around front tire ground contact point (0, 0, zF > 0)
+    const sA = -gp;
+    const zF = model.frontContactZ != null ? model.frontContactZ : 0.72;
+    model.leanPivot.position.set(0, zF * Math.sin(sA), zF * (1 - Math.cos(sA)));
+  }
 }
 
 function createEmptyStunt() {
@@ -4766,6 +4942,38 @@ function applyRiderPose(model, poseType, blend) {
       Pz - Py * Math.sin(a) - Pz * Math.cos(a)
     );
     r.rotation.set(a, 0.32 * b, 0.25 * b);
+  } else if (poseType === 'wheelie') {
+    const a = -0.30 * b;
+    const Py = 0.88;
+    const Pz = -0.14;
+    r.position.set(
+      0,
+      Py - Py * Math.cos(a) + Pz * Math.sin(a),
+      Pz - Py * Math.sin(a) - Pz * Math.cos(a)
+    );
+    r.rotation.set(a, 0, 0);
+  } else if (poseType === 'wheelie_stand') {
+    // Stand-up wheelie on footpegs
+    const a = -0.36 * b;
+    const Py = 0.88;
+    const Pz = -0.10;
+    r.position.set(
+      0,
+      (Py - Py * Math.cos(a) + Pz * Math.sin(a)) + 0.26 * b,
+      (Pz - Py * Math.sin(a) - Pz * Math.cos(a)) + 0.14 * b
+    );
+    r.rotation.set(a, 0, 0);
+  } else if (poseType === 'stoppie') {
+    // Weight shifted forward over tank & bars
+    const a = 0.32 * b;
+    const Py = 0.96;
+    const Pz = 0.20;
+    r.position.set(
+      0,
+      (Py - Py * Math.cos(a) + Pz * Math.sin(a)) + 0.08 * b,
+      (Pz - Py * Math.sin(a) - Pz * Math.cos(a)) + 0.09 * b
+    );
+    r.rotation.set(a, 0, 0);
   } else {
     r.position.set(0, 0, 0);
     r.rotation.set(0, 0, 0);
@@ -4914,6 +5122,12 @@ function rebuildRacers(opts = {}) {
           stuntRoll: 0,
           stunt: createEmptyStunt(),
           totalStuntScore: 0,
+          groundPitch: 0,
+          groundPitchVel: 0,
+          gStunt: createEmptyGroundStunt(),
+          groundPose: 'none',
+          groundPoseBlend: 0,
+          frontSpinRate: 0,
           suspF: { x: 0, v: 0 },
           suspR: { x: 0, v: 0 },
           suspBottomTimer: 0,
@@ -4975,11 +5189,12 @@ function rebuildRacers(opts = {}) {
           stuntPitch: 0,
           stuntYaw: 0,
           stuntRoll: 0,
+          groundPitch: 0,
           pose: 'none',
           poseBlend: 0,
           speed: 0,
           nitroActive: false,
-          target: { x: sx, y: sy, z: sz, yaw: s.yaw, lean: 0, pitch: 0, sp: 0, sy: 0, sr: 0, pose: 'none', speed: 0, sTotal: initSTotal, lap: 0, fin: false, ft: null, bl: null, nitro: false },
+          target: { x: sx, y: sy, z: sz, yaw: s.yaw, lean: 0, pitch: 0, gp: 0, sp: 0, sy: 0, sr: 0, pose: 'none', speed: 0, sTotal: initSTotal, lap: 0, fin: false, ft: null, bl: null, nitro: false },
           sampleIdx: slot.sample,
           sTotal: initSTotal,
           lap: 0,
@@ -5103,6 +5318,12 @@ function rebuildRacers(opts = {}) {
     stuntRoll: 0,
     stunt: createEmptyStunt(),
     totalStuntScore: 0,
+    groundPitch: 0,
+    groundPitchVel: 0,
+    gStunt: createEmptyGroundStunt(),
+    groundPose: 'none',
+    groundPoseBlend: 0,
+    frontSpinRate: 0,
     suspF: { x: 0, v: 0 },
     suspR: { x: 0, v: 0 },
     suspBottomTimer: 0,
@@ -5174,6 +5395,7 @@ const keys = {
   q: false,
   e: false,
   space: false,
+  ctrl: false,
 };
 
 function handleKey(e, isDown) {
@@ -5193,6 +5415,7 @@ function handleKey(e, isDown) {
   if (k === 'q') keys.q = isDown;
   if (k === 'e') keys.e = isDown;
   if (k === ' ') keys.space = isDown;
+  if (k === 'control') keys.ctrl = isDown;
 
   if (!isDown) return;
 
@@ -5261,6 +5484,11 @@ function respawnPlayerOnTrack() {
   player.stuntYaw = 0;
   player.stuntRoll = 0;
   player.stunt = createEmptyStunt();
+  player.groundPitch = 0;
+  player.groundPitchVel = 0;
+  player.gStunt = createEmptyGroundStunt();
+  player.groundPose = 'none';
+  player.groundPoseBlend = 0;
   player.suspF = { x: 0, v: 0 };
   player.suspR = { x: 0, v: 0 };
   player.suspBottomTimer = 0;
@@ -5268,6 +5496,7 @@ function respawnPlayerOnTrack() {
   player.prevRBump = player.y;
   if (player.model) {
     applyRiderPose(player.model, 'none', 0);
+    applyGroundPitchPivot(player.model, 0);
     if (player.model.sprungGroup) {
       player.model.sprungGroup.position.y = 0;
       player.model.sprungGroup.rotation.x = 0;
@@ -5338,10 +5567,13 @@ function getMyStatePacket() {
     yaw: Number(player.yaw.toFixed(3)),
     lean: Number(player.lean.toFixed(3)),
     pitch: Number(player.pitch.toFixed(3)),
+    gp: Number((player.groundPitch || 0).toFixed(3)),
     sp: Number((player.stuntPitch || 0).toFixed(3)),
     sy: Number((player.stuntYaw || 0).toFixed(3)),
     sr: Number((player.stuntRoll || 0).toFixed(3)),
-    pose: (player.stunt && player.stunt.pose) ? player.stunt.pose : 'none',
+    pose: (player.airborne && player.stunt && player.stunt.pose !== 'none')
+      ? player.stunt.pose
+      : (player.groundPose || 'none'),
     speed: Number(player.speed.toFixed(2)),
     sTotal: Number(player.sTotal.toFixed(1)),
     lap: player.lap,
@@ -6229,13 +6461,14 @@ function startRace(opts = {}) {
   blurTurnSmooth = 0;
   prevPlayerYaw = player ? player.yaw : 0;
   if (stuntPopup) stuntPopup.style.display = 'none';
+  if (groundStuntHud) groundStuntHud.style.display = 'none';
   if (airControlsHint) airControlsHint.style.display = 'none';
   if (hudStuntPts) hudStuntPts.textContent = '0';
   if (stuntHud) stuntHud.style.display = trackAllowsStunts ? 'inline-flex' : 'none';
   if (hudBottomLeft) {
     hudBottomLeft.innerHTML = trackAllowsStunts
-      ? `<kbd>Space</kbd>/<kbd>Q</kbd>/<kbd>E</kbd> Akrobasi · <kbd>B</kbd> Blur · <kbd>C</kbd> Kamera · <kbd>R</kbd> Pist'e Dön · <kbd>M</kbd> Ses · <kbd>Esc</kbd> Duraklat`
-      : `<kbd>B</kbd> Blur · <kbd>C</kbd> Kamera · <kbd>R</kbd> Pist'e Dön · <kbd>M</kbd> Ses · <kbd>Esc</kbd> Duraklat`;
+      ? `<kbd>Space</kbd> Tek Teker · <kbd>Q+S</kbd> Stoppie/Endo · <kbd>W+S</kbd> Patinaj · <kbd>Space/Q/E</kbd> Hava Akrobasi · <kbd>B</kbd> Blur · <kbd>C</kbd> Kamera`
+      : `<kbd>Space</kbd> Tek Teker (<kbd>+E</kbd> Ayakta) · <kbd>Q+S</kbd> Stoppie/Endo · <kbd>W+S</kbd> Lastik Yakma · <kbd>B</kbd> Blur · <kbd>C</kbd> Kamera · <kbd>R</kbd> Pist'e Dön`;
   }
   if (hudLapLbl) hudLapLbl.textContent = trackIsP2P ? 'İniş' : 'Tur';
   if (hudCurTimeLbl) hudCurTimeLbl.textContent = trackIsP2P ? 'İniş Süresi' : 'Tur Süresi';
@@ -6283,6 +6516,7 @@ function goToMenu() {
   countdownText.style.display = 'none';
   statusBanner.style.display = 'none';
   if (stuntPopup) stuntPopup.style.display = 'none';
+  if (groundStuntHud) groundStuntHud.style.display = 'none';
   if (airControlsHint) airControlsHint.style.display = 'none';
   stuntPopupTimer = 0;
   blurStrengthSmooth = 0;
@@ -6438,9 +6672,17 @@ function updatePlayerPhysics(dt) {
   const kQ = ignoreInput ? false : keys.q;
   const kE = ignoreInput ? false : keys.e;
   const kSpace = ignoreInput ? false : keys.space;
+  const kCtrl = ignoreInput ? false : keys.ctrl;
+  const wantsWheelieKey = kSpace || kCtrl;
+  if (!player.gStunt) player.gStunt = createEmptyGroundStunt();
+  if (player.gStunt.wipeoutTimer > 0) player.gStunt.wipeoutTimer = Math.max(0, player.gStunt.wipeoutTimer - dt);
+
+  const isBurnout = !player.airborne && kUp && kDown && !kQ && !wantsWheelieKey && player.speed < 6.8 && player.gStunt.wipeoutTimer <= 0;
+  const wantsFrontLift = !player.airborne && wantsWheelieKey && !kQ && player.gStunt.wipeoutTimer <= 0;
+  const wantsRearLift = !player.airborne && kQ && (kDown || player.speed > 7.5) && player.gStunt.wipeoutTimer <= 0;
 
   // Nitro logic
-  const wantsNitro = kNitro && player.nitro > 1 && kUp && !player.offTrack;
+  const wantsNitro = kNitro && player.nitro > 1 && kUp && !player.offTrack && !isBurnout;
   player.nitroActive = wantsNitro;
   if (player.nitroActive) {
     player.nitro = Math.max(0, player.nitro - spec.nitroDrain * dt);
@@ -6452,25 +6694,34 @@ function updatePlayerPhysics(dt) {
     ? (90 / 3.6)
     : maxMsBase * (player.nitroActive ? spec.nitroBoost : 1.0);
 
-  // Longitudinal acceleration (no throttle acceleration while airborne)
+  // Longitudinal acceleration (modulated during Burnout, Stoppie roll, and Endo hold)
   const accelBoost = player.nitroActive ? (1 + (spec.nitroBoost - 1) * 1.57) : 1.0;
   if (!player.airborne) {
-    if (kUp) {
-      const speedRatio = clamp(player.speed / maxMs, 0, 1.2);
-      const curve = Math.max(0.28, 1.0 - speedRatio * 0.62);
-      player.speed += spec.accel * accelBoost * curve * dt;
+    if (isBurnout) {
+      const targetCreep = (kLeft || kRight) ? 2.4 : 0.6;
+      player.speed = lerp(player.speed, targetCreep, clamp(dt * 6, 0, 1));
     } else {
-      player.speed -= 9.5 * dt;
-    }
-    if (kDown) {
-      player.speed -= spec.brake * dt;
+      if (kUp && !wantsRearLift) {
+        const speedRatio = clamp(player.speed / maxMs, 0, 1.2);
+        const curve = Math.max(0.28, 1.0 - speedRatio * 0.62);
+        player.speed += spec.accel * accelBoost * curve * dt;
+      } else if (!kUp) {
+        player.speed -= 9.5 * dt;
+      }
+      if (kDown) {
+        const stoppieBrakeMul = (wantsRearLift && player.speed > 8.5) ? 0.48 : 1.0;
+        player.speed -= spec.brake * stoppieBrakeMul * dt;
+      } else if (wantsRearLift && player.speed > 7.5) {
+        player.speed -= spec.brake * 0.34 * dt;
+      }
     }
   }
 
-  // Aerodynamic drag + strong off-track rolling resistance
+  // Aerodynamic drag + strong off-track rolling resistance (+ slight wheelie aero drag)
+  const wheelieAero = (!player.airborne && (player.groundPitch || 0) > 0.35) ? 0.06 * (player.groundPitch || 0) : 0;
   const dragCoeff = player.airborne
     ? 0.05
-    : (player.offTrack ? (1.35 * spec.offTrackDragMul) : 0.0028 * player.speed);
+    : ((player.offTrack ? (1.35 * spec.offTrackDragMul) : 0.0028 * player.speed) + wheelieAero);
   player.speed -= player.speed * dragCoeff * dt;
 
   if (player.speed > maxMs && !player.airborne) {
@@ -6478,16 +6729,35 @@ function updatePlayerPhysics(dt) {
   }
   if (player.speed < 0) player.speed = 0;
 
-  // Steering (stiffer suspension sharpens turn-in response; reduced to 0.3x while airborne)
+  // Steering (reduced during high wheelie since front tire is in the air; amplified pivot during Endo & Burnout Donut!)
   const rawSteer = (kRight ? 1 : 0) - (kLeft ? 1 : 0);
   player.steerSmooth = lerp(player.steerSmooth, rawSteer, clamp(dt * (spec.steerResp || 11), 0, 1));
 
   const speedNorm = clamp(player.speed / maxMsBase, 0, 1.2);
   const lowSpeedGain = clamp(player.speed / 10, 0, 1);
   const highSpeedDamp = 1.0 - clamp(speedNorm, 0, 1) * spec.highSpeedDamp;
-  const airSteerMul = player.airborne ? 0.3 : 1.0;
+  const gpCur = player.groundPitch || 0;
+  let groundSteerMul = 1.0;
+  if (!player.airborne && gpCur > 0.18) {
+    groundSteerMul = clamp(1.0 - gpCur * 0.52, 0.34, 1.0);
+  } else if (!player.airborne && gpCur < -0.18 && player.speed >= 9.0) {
+    groundSteerMul = 0.55;
+  }
+  const airSteerMul = player.airborne ? 0.3 : groundSteerMul;
   const steerRate = spec.handling * lowSpeedGain * highSpeedDamp * airSteerMul;
-  player.yaw = normalizeAngle(player.yaw - player.steerSmooth * steerRate * dt);
+  let yawDelta = -player.steerSmooth * steerRate * dt;
+
+  // Endo Nose-Pivot (180° swing around locked front wheel at low speed) & Burnout Donut spin!
+  if (!player.airborne && gpCur < -0.22 && player.speed < 9.5 && Math.abs(rawSteer) > 0.05) {
+    const endoSpin = -player.steerSmooth * 3.85 * dt;
+    yawDelta = endoSpin;
+    player.gStunt.endoYawAccum += Math.abs(endoSpin);
+  } else if (isBurnout && Math.abs(rawSteer) > 0.05) {
+    const donutSpin = -player.steerSmooth * 3.45 * dt;
+    yawDelta = donutSpin;
+    player.gStunt.donutYawAccum += Math.abs(donutSpin);
+  }
+  player.yaw = normalizeAngle(player.yaw + yawDelta);
 
   // Move forward (+Z local => (sin(yaw), cos(yaw)))
   const fx = Math.sin(player.yaw);
@@ -6568,6 +6838,8 @@ function updatePlayerPhysics(dt) {
       player.stuntPitch = 0;
       player.stuntYaw = 0;
       player.stuntRoll = 0;
+      player.groundPitch = 0;
+      player.groundPitchVel = 0;
       audio.beep(260, 0.12, 0.14);
     } else {
       player.y = groundY;
@@ -6834,6 +7106,188 @@ function updatePlayerPhysics(dt) {
     if (player.stunt.poseBlend < 0.02) player.stunt.pose = 'none';
   }
 
+  // Ground Balance Stunt Physics: Tek Teker (Wheelie / 12 O'Clock Scrape / Power Wheelie), Stoppie, Endo & Pivot, Burnout & Donut
+  {
+    const gs = player.gStunt;
+    let gp = player.groundPitch || 0;
+    let gpv = player.groundPitchVel || 0;
+
+    const finalizeGroundStunt = () => {
+      if (gs.mode === 'wheelie' && gs.dist >= 14) {
+        const tag = gs.scraping ? 'KIVILCIMLI TEK TEKER' : (gs.standing ? 'AYAKTA TEK TEKER' : 'TEK TEKER');
+        const pts = Math.round(gs.dist * (gs.scraping ? 14 : (gs.standing ? 11 : 8)));
+        if (trackAllowsStunts) player.totalStuntScore = (player.totalStuntScore || 0) + pts;
+        showStuntPopup(`${tag} · ${Math.round(gs.dist)} m (+NİTRO!)`, 1.7, 'good');
+      } else if (gs.mode === 'stoppie' && gs.dist >= 8) {
+        const pts = Math.round(gs.dist * 15);
+        if (trackAllowsStunts) player.totalStuntScore = (player.totalStuntScore || 0) + pts;
+        showStuntPopup(`STOPPIE · ${Math.round(gs.dist)} m (+NİTRO!)`, 1.7, 'good');
+      } else if (gs.mode === 'endo' && (gs.endoYawAccum >= 2.2 || gs.time >= 0.75)) {
+        const degTurn = Math.round((gs.endoYawAccum * 180) / Math.PI);
+        const label = degTurn >= 135 ? `ENDO DÖNÜŞ ${degTurn}°` : `ENDO · ${Math.round(gs.maxDeg)}°`;
+        if (trackAllowsStunts) player.totalStuntScore = (player.totalStuntScore || 0) + 320;
+        showStuntPopup(`${label} (+NİTRO!)`, 1.6, 'good');
+      } else if (gs.mode === 'burnout' && gs.time >= 0.9) {
+        const degD = Math.round((gs.donutYawAccum * 180) / Math.PI);
+        const label = degD >= 220 ? `360° DONUT & PATİNAJ!` : `LASTİK YAKMA!`;
+        showStuntPopup(`${label} (+NİTRO!)`, 1.5, 'mid');
+      }
+      const keepWipe = gs.wipeoutTimer;
+      player.gStunt = createEmptyGroundStunt();
+      player.gStunt.wipeoutTimer = keepWipe;
+    };
+
+    if (player.airborne) {
+      gp = lerp(gp, 0, clamp(dt * 12, 0, 1));
+      gpv = 0;
+      if (gs.mode !== 'none') finalizeGroundStunt();
+      player.groundPose = 'none';
+      player.groundPoseBlend = lerp(player.groundPoseBlend || 0, 0, clamp(dt * 10, 0, 1));
+    } else {
+      const pw = (spec.hp || 50) / Math.max(40, spec.weightKg || 150);
+      const torqueFactor = clamp(0.78 + pw * 0.42, 0.80, 1.45);
+      const naturalPowerWheelie = (kUp && player.nitroActive && player.speed > 4 && player.speed < 26 && pw > 0.55 && !kQ && !kDown)
+        ? clamp((pw - 0.50) * 1.6, 0, 0.95)
+        : 0;
+
+      if (wantsFrontLift && (kUp || player.speed > 3.2 || gp > 0.08)) {
+        const balanceAngle = 0.86;
+        const pullTorque = (kUp ? 4.8 * torqueFactor : 2.5) + (player.nitroActive ? 1.5 : 0);
+        const gravTorque = (gp < balanceAngle)
+          ? -3.4 * Math.sin(clamp((balanceAngle - gp) * 1.25, 0, 1.4))
+          : 2.9 * Math.sin((gp - balanceAngle) * 1.7);
+        const rearBrakeTrim = kDown ? -8.8 : 0;
+        const sweetAssist = (gp > 0.62 && gp < 1.04 && !player.nitroActive) ? -(gp - 0.84) * 3.0 : 0;
+        gpv += (pullTorque + gravTorque + rearBrakeTrim + sweetAssist - gpv * 3.9) * dt;
+        gp += gpv * dt;
+
+        player.suspF.x = lerp(player.suspF.x, (spec.suspTravel || 0.12) * 0.40, clamp(dt * 8, 0, 1));
+        player.suspR.x = lerp(player.suspR.x, -(spec.suspTravel || 0.12) * 0.36, clamp(dt * 8, 0, 1));
+
+        gs.scraping = gp >= 0.88;
+        gs.standing = Boolean(kE);
+        if (gs.scraping) {
+          const tailX = player.x - fx * 1.05;
+          const tailZ = player.z - fz * 1.05;
+          if (trackSurface === 'asphalt') {
+            for (let si = 0; si < 2; si++) {
+              spawnSpark(tailX, player.y, tailZ, -fx * player.speed * 0.35, -fz * player.speed * 0.35);
+            }
+          } else if (Math.random() < 0.75) {
+            spawnDust(tailX, tailZ, player.y, false);
+          }
+        }
+
+        if (gp > 1.22) {
+          const tailX = player.x - fx * 1.0;
+          const tailZ = player.z - fz * 1.0;
+          for (let si = 0; si < 14; si++) spawnSpark(tailX, player.y, tailZ, -fx * 3, -fz * 3);
+          gp = 0.08;
+          gpv = -2.2;
+          player.speed *= 0.46;
+          landingShakeTimer = 0.42;
+          audio.beep(92, 0.22, 0.25);
+          player.gStunt = createEmptyGroundStunt();
+          player.gStunt.wipeoutTimer = 0.95;
+          showStuntPopup('ARKAYA KAPAKLANDI!', 1.7, 'bad');
+        }
+      } else if (wantsRearLift) {
+        const isHighSpeed = player.speed >= 9.4;
+        const stoppieDrive = (kDown ? -5.1 : -3.4) * clamp(0.65 + (spec.brake || 40) / 85, 0.8, 1.35);
+        const speedLift = isHighSpeed ? -1.1 : -0.45;
+        const gravRestore = (gp > -0.76)
+          ? 3.6 * Math.sin(clamp((0.76 + gp) * 1.3, 0, 1.4))
+          : -3.2 * Math.sin((-gp - 0.76) * 1.9);
+        const endoHoldAssist = (!isHighSpeed && gp < -0.45 && gp > -0.82) ? (-0.66 - gp) * 4.2 : 0;
+        gpv += (stoppieDrive + speedLift + gravRestore + endoHoldAssist - gpv * 4.3) * dt;
+        gp += gpv * dt;
+
+        player.suspF.x = lerp(player.suspF.x, -(spec.suspTravel || 0.12) * 0.78, clamp(dt * 11, 0, 1));
+        player.suspR.x = lerp(player.suspR.x, (spec.suspTravel || 0.12) * 0.38, clamp(dt * 9, 0, 1));
+
+        if (trackSurface === 'asphalt' && kDown && player.speed > 6 && Math.random() < 0.35) {
+          spawnDust(player.x + fx * 0.72, player.z + fz * 0.72, player.y, true);
+        }
+
+        if (gp < -0.96) {
+          gp = -0.06;
+          gpv = 2.0;
+          player.speed *= 0.38;
+          landingShakeTimer = 0.42;
+          audio.beep(88, 0.22, 0.25);
+          for (let di = 0; di < 8; di++) spawnDust(player.x + fx * 0.7, player.z + fz * 0.7, player.y, trackSurface === 'asphalt');
+          player.gStunt = createEmptyGroundStunt();
+          player.gStunt.wipeoutTimer = 0.95;
+          showStuntPopup('ÖNE KAPAKLANDI!', 1.7, 'bad');
+        }
+      } else {
+        const targetGP = naturalPowerWheelie > 0.05 ? (0.24 * naturalPowerWheelie) : 0;
+        const prevGP = gp;
+        gpv += ((targetGP - gp) * 26.0 - gpv * 7.2) * dt;
+        gp += gpv * dt;
+        if (prevGP > 0.14 && gp <= 0.14) {
+          player.suspF.v -= Math.min(2.4, Math.abs(gpv) * 0.55 + 0.65);
+          audio.beep(130, 0.06, 0.12);
+        } else if (prevGP < -0.14 && gp >= -0.14) {
+          player.suspR.v -= Math.min(2.2, Math.abs(gpv) * 0.50 + 0.60);
+          audio.beep(125, 0.06, 0.12);
+        }
+        if (Math.abs(gp - targetGP) < 0.004 && Math.abs(gpv) < 0.03) {
+          gp = targetGP;
+          gpv = 0;
+        }
+      }
+
+      if (isBurnout) {
+        const rx = player.x - fx * 0.74;
+        const rz = player.z - fz * 0.74;
+        const useSmoke = trackSurface === 'asphalt';
+        if (Math.random() < 0.88) spawnDust(rx, rz, player.y, useSmoke);
+        if (useSmoke && Math.random() < 0.55) spawnDust(rx, rz, player.y + 0.12, true);
+      }
+
+      if (gp >= 0.20) {
+        if (gs.mode !== 'wheelie' && gs.mode !== 'none') finalizeGroundStunt();
+        gs.mode = 'wheelie';
+        gs.time += dt;
+        gs.dist += stepDist;
+        const deg = (gp * 180) / Math.PI;
+        if (deg > gs.maxDeg) gs.maxDeg = deg;
+        gs.dangerRatio = clamp(gp / 1.20, 0, 1);
+        player.nitro = Math.min(100, player.nitro + (gs.scraping ? 22 : 14) * dt);
+        player.groundPose = kE ? 'wheelie_stand' : 'wheelie';
+        player.groundPoseBlend = lerp(player.groundPoseBlend || 0, clamp(gp / 0.65, 0.25, 1), clamp(dt * 9, 0, 1));
+      } else if (gp <= -0.18) {
+        const wantMode = (player.speed >= 9.4 && gs.mode !== 'endo') ? 'stoppie' : 'endo';
+        if (gs.mode === 'none') gs.mode = wantMode;
+        else if (gs.mode === 'stoppie' && player.speed < 3.5) gs.mode = 'endo';
+        gs.time += dt;
+        gs.dist += stepDist;
+        const deg = (-gp * 180) / Math.PI;
+        if (deg > gs.maxDeg) gs.maxDeg = deg;
+        gs.dangerRatio = clamp(-gp / 0.94, 0, 1);
+        player.nitro = Math.min(100, player.nitro + 16 * dt);
+        player.groundPose = 'stoppie';
+        player.groundPoseBlend = lerp(player.groundPoseBlend || 0, clamp(-gp / 0.55, 0.3, 1), clamp(dt * 10, 0, 1));
+      } else if (isBurnout) {
+        if (gs.mode !== 'burnout' && gs.mode !== 'none') finalizeGroundStunt();
+        gs.mode = 'burnout';
+        gs.time += dt;
+        gs.dangerRatio = clamp(0.55 + Math.sin(raceTime * 14) * 0.12, 0, 1);
+        player.nitro = Math.min(100, player.nitro + 13 * dt);
+        player.groundPose = 'stoppie';
+        player.groundPoseBlend = lerp(player.groundPoseBlend || 0, 0.45, clamp(dt * 8, 0, 1));
+      } else {
+        if (gs.mode !== 'none') finalizeGroundStunt();
+        player.groundPose = 'none';
+        player.groundPoseBlend = lerp(player.groundPoseBlend || 0, 0, clamp(dt * 10, 0, 1));
+      }
+    }
+
+    player.groundPitch = gp;
+    player.groundPitchVel = gpv;
+  }
+
   // Visual lean & pitch (nose-up is negative rotation.x)
   const leanSpeedFactor = clamp(player.speed / 24, 0, 1);
   const targetLean = clamp(player.steerSmooth * leanSpeedFactor * 0.78, -0.785, 0.785);
@@ -6851,25 +7305,51 @@ function updatePlayerPhysics(dt) {
   player.gear = newGear;
   const gearMin = (newGear - 1) * gearStep;
   const inGear = clamp((kmh - gearMin) / gearStep, 0, 1);
-  player.rpm = clamp(0.16 + inGear * 0.80 + (player.nitroActive ? 0.08 : 0), 0.14, 1.0);
+  if (isBurnout) {
+    player.gear = 1;
+    player.rpm = 0.93 + Math.abs(Math.sin(raceTime * 26)) * 0.07;
+  } else if (!player.airborne && (player.groundPitch || 0) > 0.25 && kUp) {
+    player.rpm = clamp(0.45 + inGear * 0.50 + (player.nitroActive ? 0.08 : 0), 0.35, 1.0);
+  } else {
+    player.rpm = clamp(0.16 + inGear * 0.80 + (player.nitroActive ? 0.08 : 0), 0.14, 1.0);
+  }
 
   // Dust particles (off-track, or dirt/downhill surface above 8 m/s)
   if (!player.airborne && ((player.offTrack && player.speed > 6 && Math.random() < 0.7) || ((trackSurface === 'dirt' || trackSurface === 'downhill') && player.speed > 8 && Math.random() < 0.28))) {
     spawnDust(player.x, player.z, player.y);
   }
 
-  // Visual updates
+  // Visual updates (true contact-patch pivot for Wheelie & Stoppie/Endo + independent wheel spin!)
   player.model.group.position.set(player.x, player.y, player.z);
   player.model.group.rotation.y = player.yaw;
+  applyGroundPitchPivot(player.model, player.groundPitch || 0);
   player.model.leanPivot.rotation.set(
-    -(player.pitch + (player.stuntPitch || 0)),
+    -(player.pitch + (player.groundPitch || 0) + (player.stuntPitch || 0)),
     player.stuntYaw || 0,
     player.lean + (player.stuntRoll || 0)
   );
-  applyRiderPose(player.model, player.stunt.pose, player.stunt.poseBlend);
-  const spin = (player.speed / 0.38) * dt;
-  player.model.frontWheel.rotation.x += spin;
-  player.model.rearWheel.rotation.x += spin;
+  if (player.airborne && player.stunt.pose !== 'none') {
+    applyRiderPose(player.model, player.stunt.pose, player.stunt.poseBlend);
+  } else {
+    applyRiderPose(player.model, player.groundPose || 'none', player.groundPoseBlend || 0);
+  }
+  const baseWheelRate = player.speed / 0.38;
+  if (isBurnout) {
+    player.frontSpinRate = 0;
+    player.model.rearWheel.rotation.x += 42.0 * dt;
+  } else if (!player.airborne && (player.groundPitch || 0) > 0.18) {
+    player.frontSpinRate = lerp(player.frontSpinRate == null ? baseWheelRate : player.frontSpinRate, 0, clamp(dt * 1.6, 0, 1));
+    player.model.frontWheel.rotation.x += player.frontSpinRate * dt;
+    player.model.rearWheel.rotation.x += baseWheelRate * dt;
+  } else if (!player.airborne && (player.groundPitch || 0) < -0.18) {
+    player.frontSpinRate = baseWheelRate;
+    player.model.frontWheel.rotation.x += baseWheelRate * dt;
+    if (!kDown) player.model.rearWheel.rotation.x += baseWheelRate * 0.25 * dt;
+  } else {
+    player.frontSpinRate = baseWheelRate;
+    player.model.frontWheel.rotation.x += baseWheelRate * dt;
+    player.model.rearWheel.rotation.x += baseWheelRate * dt;
+  }
   player.model.brakeLightMat.emissiveIntensity = kDown ? 2.6 : 0.35;
   player.model.flameMat.opacity = player.nitroActive ? (0.65 + Math.random() * 0.35) : 0;
   for (const fl of player.model.exhaustFlames) {
@@ -7001,6 +7481,7 @@ function updateRemoteRacers(dt) {
     r.yaw = lerpAngle(r.yaw, t.yaw, k);
     r.lean = lerp(r.lean, t.lean || 0, k);
     r.pitch = lerp(r.pitch, t.pitch || 0, k);
+    r.groundPitch = lerp(r.groundPitch || 0, t.gp || 0, k);
     r.stuntPitch = lerp(r.stuntPitch || 0, t.sp || 0, k);
     r.stuntYaw = lerp(r.stuntYaw || 0, t.sy || 0, k);
     r.stuntRoll = lerp(r.stuntRoll || 0, t.sr || 0, k);
@@ -7011,8 +7492,9 @@ function updateRemoteRacers(dt) {
 
     r.model.group.position.set(r.x, r.y, r.z);
     r.model.group.rotation.y = r.yaw;
+    applyGroundPitchPivot(r.model, r.groundPitch);
     r.model.leanPivot.rotation.set(
-      -(r.pitch + r.stuntPitch),
+      -(r.pitch + r.groundPitch + r.stuntPitch),
       r.stuntYaw,
       r.lean + r.stuntRoll
     );
@@ -7090,7 +7572,8 @@ function updateDust(dt) {
     p.mesh.position.x += p.vx * dt;
     p.mesh.position.y += p.vy * dt;
     p.mesh.position.z += p.vz * dt;
-    p.mesh.scale.setScalar(0.7 + (0.55 - p.life) * 2.1);
+    const elapsed = (p.maxLife || 0.55) - p.life;
+    p.mesh.scale.setScalar((p.smoke ? 0.9 : 0.7) + elapsed * (p.smoke ? 3.2 : 2.1));
   }
 }
 
@@ -7435,8 +7918,46 @@ function updateHUD() {
   if (airControlsHint) {
     airControlsHint.style.display = (trackAllowsStunts && gameState === STATE.RACING && player.airborne) ? 'block' : 'none';
   }
+  if (groundStuntHud) {
+    const gs = player.gStunt;
+    const showGS = gameState === STATE.RACING && !player.airborne && gs && gs.mode !== 'none';
+    groundStuntHud.style.display = showGS ? 'block' : 'none';
+    if (showGS) {
+      const degNow = Math.round((Math.abs(player.groundPitch || 0) * 180) / Math.PI);
+      const isDanger = gs.dangerRatio > 0.85;
+      groundStuntHud.classList.toggle('danger', isDanger);
+      groundStuntHud.classList.toggle('scrape', gs.mode === 'wheelie' && gs.scraping && !isDanger);
+      if (gsBarFill) gsBarFill.style.width = `${Math.round(clamp(gs.dangerRatio, 0.04, 1) * 100)}%`;
+
+      if (gs.mode === 'wheelie') {
+        gsTitle.textContent = gs.scraping
+          ? 'KIVILCIMLI TEK TEKER 🔥'
+          : (gs.standing ? 'AYAKTA TEK TEKER' : 'TEK TEKER');
+        gsMetrics.textContent = `${degNow}° · ${Math.round(gs.dist)} m`;
+        gsSub.textContent = isDanger
+          ? 'DİKKAT DEVİRME SINIRI! · S ile önü indir'
+          : '+NİTRO DOLUYOR · E: Ayakta · S: Dengele';
+      } else if (gs.mode === 'stoppie') {
+        gsTitle.textContent = 'STOPPIE';
+        gsMetrics.textContent = `${degNow}° · ${Math.round(gs.dist)} m`;
+        gsSub.textContent = isDanger
+          ? 'DİKKAT ÖNE KAPAKLANMA SINIRI!'
+          : '+NİTRO DOLUYOR · Ön teker üzerinde sürüş';
+      } else if (gs.mode === 'endo') {
+        const turnDeg = Math.round((gs.endoYawAccum * 180) / Math.PI);
+        gsTitle.textContent = turnDeg >= 35 ? 'ENDO DÖNÜŞ!' : 'ENDO';
+        gsMetrics.textContent = turnDeg >= 35 ? `${degNow}° · ${turnDeg}° Dönüş` : `${degNow}°`;
+        gsSub.textContent = '+NİTRO DOLUYOR · A / D ile arka tekeri savur (Pivot)';
+      } else if (gs.mode === 'burnout') {
+        const dDeg = Math.round((gs.donutYawAccum * 180) / Math.PI);
+        gsTitle.textContent = dDeg >= 45 ? 'DONUT & LASTİK YAKMA 🔥' : 'LASTİK YAKMA 🔥';
+        gsMetrics.textContent = dDeg >= 45 ? `${dDeg}°` : `${gs.time.toFixed(1)} sn`;
+        gsSub.textContent = '+NİTRO DOLUYOR · A / D ile 360° Donut çiz';
+      }
+    }
+  }
   if (stuntPopup) {
-    if (trackAllowsStunts && stuntPopupTimer > 0) {
+    if (stuntPopupTimer > 0) {
       stuntPopup.textContent = stuntPopupText;
       stuntPopup.className = `italic-bold ${stuntPopupClass}`;
       stuntPopup.style.display = 'block';
@@ -7542,6 +8063,7 @@ function animate(now) {
     if (net.mode !== 'off') updateRemoteRacers(dt);
     resolveBikeCollisions();
     updateDust(dt);
+    updateSparks(dt);
     updateCamera(dt);
     updateHUD();
   } else if (gameState === STATE.FINISHED) {
@@ -7560,9 +8082,11 @@ function animate(now) {
     player.yaw = lerpAngle(player.yaw, s.yaw, dt * 3);
     player.lean = lerp(player.lean, 0, dt * 4);
     player.pitch = lerp(player.pitch || 0, Math.atan(s.slope || 0), dt * 6);
+    player.groundPitch = lerp(player.groundPitch || 0, 0, dt * 8);
     player.model.group.position.set(player.x, player.y, player.z);
     player.model.group.rotation.y = player.yaw;
-    player.model.leanPivot.rotation.x = -player.pitch;
+    applyGroundPitchPivot(player.model, player.groundPitch);
+    player.model.leanPivot.rotation.x = -(player.pitch + player.groundPitch);
     player.model.leanPivot.rotation.z = player.lean;
     player.model.flameMat.opacity = 0;
     audio.updateEngine(0.12, 0, false, false);
